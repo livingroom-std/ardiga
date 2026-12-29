@@ -6,33 +6,48 @@
   <title>ARDIGA - Arsip Digital Keluarga</title>
   <style>
     :root {
-      --bg-sage: #D4E2DA;
-      --cream: #F4EFE6;
-      --cream-border: #DDD4C6;
-      --sand: #F2E7D5;
-      --sand-icon: #E2CFAF;
-      --butter: #F5ECD7;
-      --butter-icon: #E5D4B3;
-      --rose: #F0D6DA;
-      --rose-icon: #DFB8BE;
-      --peach: #F2D4BE;
-      --peach-icon: #E2B696;
-      --mauve: #E7DFEC;
-      --mauve-icon: #D2C4DC;
-      --charcoal: #22332D;
-      --text-main: #1E2B26;
-      --text-muted: #52635D;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow-soft: 0 4px 14px rgba(30, 43, 38, 0.06);
+      --bg-mist: #F4F2F6;
+      --ivory: #FCFBF9;
+      --ivory-border: #E6E2DC;
+
+      --lavender: #ECE9F4;
+      --lavender-icon: #DDD7EB;
+      --lavender-border: #DED8EB;
+
+      --sand: #F4EFE8;
+      --sand-icon: #E8DFD2;
+      --sand-border: #E6DED2;
+
+      --sage: #E4F0E9;
+      --sage-icon: #CDE2D5;
+      --sage-border: #D2E4D9;
+
+      --sky: #E4EEF9;
+      --sky-icon: #C9DDF4;
+      --sky-border: #CFE0F2;
+
+      --peach: #F9ECE3;
+      --peach-icon: #F2D5C2;
+      --peach-border: #EEDBC9;
+
+      --slate-btn: #334155;
+      --text-main: #1E293B;
+      --text-muted: #5B6573;
+      --icon-stroke: #2B3646;
+
+      --radius-card: 20px;
+      --radius-row: 14px;
+      --radius-icon: 12px;
+      --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.045);
+      --shadow-menu: 0 12px 30px rgba(15, 23, 42, 0.10);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-sage);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-mist);
       color: var(--text-main);
       min-height: 100vh;
     }
@@ -40,7 +55,7 @@
     .app {
       max-width: 560px;
       margin: 0 auto;
-      padding: 20px 18px 110px;
+      padding: 22px 18px 116px;
       min-height: 100vh;
     }
 
@@ -48,13 +63,14 @@
     .brand {
       font-size: 26px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
       margin: 0;
+      color: var(--text-main);
     }
     .subtitle {
       font-size: 13px;
       color: var(--text-muted);
-      margin: 2px 0 14px;
+      margin: 2px 0 16px;
     }
 
     .folder-header {
@@ -65,17 +81,18 @@
     }
     .back-btn {
       border: none;
-      background: var(--cream);
+      background: transparent;
       color: var(--text-main);
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
+      margin-left: -6px;
       border-radius: 50%;
-      font-size: 18px;
       display: grid;
       place-items: center;
       cursor: pointer;
-      box-shadow: var(--shadow-soft);
+      transition: background 0.15s ease;
     }
+    .back-btn:active { background: rgba(51, 65, 85, 0.08); }
     .folder-title {
       font-size: 20px;
       font-weight: 700;
@@ -83,6 +100,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      letter-spacing: -0.015em;
     }
 
     .search-box {
@@ -91,22 +109,25 @@
     }
     .search-input {
       width: 100%;
-      border: 1px solid var(--cream-border);
-      background: var(--cream);
+      border: 1px solid var(--ivory-border);
+      background: var(--ivory);
       color: var(--text-main);
       border-radius: 999px;
-      padding: 12px 18px 12px 42px;
+      padding: 12px 18px 12px 44px;
       font-size: 14px;
       outline: none;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
     }
+    .search-input::placeholder { color: #7A8492; }
     .search-icon {
       position: absolute;
-      left: 15px;
+      left: 16px;
       top: 50%;
       transform: translateY(-50%);
-      font-size: 15px;
-      opacity: 0.65;
+      display: grid;
+      place-items: center;
+      color: #6B7280;
+      pointer-events: none;
     }
 
     .bento-grid {
@@ -116,23 +137,29 @@
     }
 
     .card {
-      border-radius: var(--radius-lg);
+      border-radius: var(--radius-card);
       padding: 16px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(30, 43, 38, 0.05);
+      box-shadow: var(--shadow-card);
+      border: 1px solid transparent;
       cursor: pointer;
       transition: transform 0.12s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 132px;
     }
     .card:active { transform: scale(0.98); }
+    .card.is-static { cursor: default; }
+    .card.is-static:active { transform: none; }
 
     .icon-box {
       width: 40px;
       height: 40px;
-      border-radius: 12px;
+      border-radius: var(--radius-icon);
       display: grid;
       place-items: center;
-      font-size: 19px;
       margin-bottom: 14px;
+      color: var(--icon-stroke);
     }
     .card-title {
       font-size: 15px;
@@ -140,6 +167,7 @@
       margin: 0 0 4px;
       line-height: 1.25;
       word-break: break-word;
+      color: var(--text-main);
     }
     .card-meta {
       font-size: 12px;
@@ -147,42 +175,46 @@
       margin: 0;
     }
 
-    /* Palet kartu non-hijau & non-biru */
-    .tone-sand { background: var(--sand); }
+    /* Palet Soft Pastel Bento */
+    .tone-lavender { background: var(--lavender); border-color: var(--lavender-border); }
+    .tone-lavender .icon-box { background: var(--lavender-icon); }
+
+    .tone-sand { background: var(--sand); border-color: var(--sand-border); }
     .tone-sand .icon-box { background: var(--sand-icon); }
 
-    .tone-butter { background: var(--butter); }
-    .tone-butter .icon-box { background: var(--butter-icon); }
+    .tone-sage { background: var(--sage); border-color: var(--sage-border); }
+    .tone-sage .icon-box { background: var(--sage-icon); }
 
-    .tone-rose { background: var(--rose); }
-    .tone-rose .icon-box { background: var(--rose-icon); }
+    .tone-sky { background: var(--sky); border-color: var(--sky-border); }
+    .tone-sky .icon-box { background: var(--sky-icon); }
 
-    .tone-peach { background: var(--peach); }
+    .tone-peach { background: var(--peach); border-color: var(--peach-border); }
     .tone-peach .icon-box { background: var(--peach-icon); }
-
-    .tone-mauve { background: var(--mauve); }
-    .tone-mauve .icon-box { background: var(--mauve-icon); }
 
     .file-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       margin-top: 14px;
     }
     .file-row {
-      background: var(--cream);
-      border: 1px solid var(--cream-border);
-      border-radius: var(--radius-md);
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-row);
       padding: 13px 15px;
       display: flex;
       align-items: center;
       gap: 12px;
       text-decoration: none;
       color: var(--text-main);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.12s ease;
     }
+    .file-row:active { transform: scale(0.99); }
     .file-icon {
-      font-size: 20px;
+      display: grid;
+      place-items: center;
+      color: var(--icon-stroke);
       flex-shrink: 0;
     }
     .file-name {
@@ -200,6 +232,14 @@
     }
 
     /* Bottom Floating Action Bar */
+    .fab-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      display: none;
+    }
+    .fab-backdrop.open { display: block; }
+
     .fab-wrap {
       position: fixed;
       left: 50%;
@@ -215,14 +255,15 @@
     }
 
     .fab-menu {
-      background: var(--cream);
-      border: 1px solid var(--cream-border);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 10px 28px rgba(30, 43, 38, 0.14);
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-menu);
       overflow: hidden;
       display: none;
     }
     .fab-menu.open { display: block; }
+
     .fab-menu button {
       width: 100%;
       border: none;
@@ -237,27 +278,54 @@
       gap: 12px;
       cursor: pointer;
     }
+    .fab-menu button:active { background: rgba(51, 65, 85, 0.06); }
     .fab-menu button + button {
-      border-top: 1px solid var(--cream-border);
+      border-top: 1px solid var(--ivory-border);
+    }
+    .menu-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+    .menu-sub {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .size-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--slate-btn);
+      background: var(--lavender);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .fab-btn {
       border: none;
-      background: var(--charcoal);
-      color: #F5EFE6;
+      background: var(--slate-btn);
+      color: #FFFFFF;
       border-radius: 999px;
       padding: 15px 24px;
       font-size: 15px;
       font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(34, 51, 45, 0.25);
+      box-shadow: 0 8px 20px rgba(51, 65, 85, 0.24);
+      transition: transform 0.12s ease;
     }
+    .fab-btn:active { transform: scale(0.985); }
 
     /* Modal New Folder */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(30, 43, 38, 0.35);
+      background: rgba(30, 41, 59, 0.35);
       display: none;
       align-items: center;
       justify-content: center;
@@ -268,29 +336,32 @@
     .modal {
       width: 100%;
       max-width: 380px;
-      background: var(--cream);
-      border-radius: var(--radius-lg);
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-card);
       padding: 20px;
-      box-shadow: 0 16px 36px rgba(30, 43, 38, 0.2);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
     }
-    .modal h3 { margin: 0 0 12px; font-size: 17px; }
+    .modal h3 { margin: 0 0 12px; font-size: 17px; color: var(--text-main); }
     .modal input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid var(--cream-border);
-      background: #FFFDF9;
+      border: 1px solid var(--ivory-border);
+      background: #FFFFFF;
+      color: var(--text-main);
       font-size: 14px;
       margin-bottom: 14px;
       outline: none;
     }
+    .modal input:focus { border-color: var(--slate-btn); }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
     }
     .btn-ghost {
-      border: 1px solid var(--cream-border);
+      border: 1px solid var(--ivory-border);
       background: transparent;
       color: var(--text-main);
       padding: 10px 16px;
@@ -300,8 +371,8 @@
     }
     .btn-primary {
       border: none;
-      background: var(--charcoal);
-      color: #F5EFE6;
+      background: var(--slate-btn);
+      color: #FFFFFF;
       padding: 10px 18px;
       border-radius: 999px;
       font-weight: 600;
@@ -312,9 +383,21 @@
       text-align: center;
       font-size: 13px;
       color: var(--text-muted);
-      padding: 26px 0;
+      padding: 28px 12px;
+      line-height: 1.5;
+    }
+    .notice-bar {
+      background: var(--peach);
+      border: 1px solid var(--peach-border);
+      color: var(--text-main);
+      font-size: 12.5px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      line-height: 1.4;
     }
     .hidden { display: none !important; }
+    svg { display: block; flex-shrink: 0; }
   </style>
 </head>
 <body>
@@ -323,30 +406,52 @@
       <h1 class="brand">ARDIGA</h1>
       <p class="subtitle">Arsip Digital Keluarga</p>
       <div class="search-box">
-        <span class="search-icon">🔍</span>
+        <span class="search-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </span>
         <input id="searchInput" class="search-input" type="search" placeholder="Cari arsip..." />
       </div>
     </header>
 
     <header id="folderHeader" class="folder-header hidden">
-      <button class="back-btn" id="backBtn" aria-label="Kembali">←</button>
+      <button class="back-btn" id="backBtn" aria-label="Kembali">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+        </svg>
+      </button>
       <h2 class="folder-title" id="folderTitle">Folder</h2>
     </header>
 
+    <div id="noticeBar" class="notice-bar hidden"></div>
     <div id="content"></div>
   </div>
 
-  <!-- Input tersembunyi untuk File Upload & Folder Upload -->
+  <!-- Input tersembunyi khusus File Upload (maks. 5 MB) -->
   <input type="file" id="fileInput" multiple hidden />
-  <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
 
+  <div id="fabBackdrop" class="fab-backdrop"></div>
   <div class="fab-wrap">
     <div id="fabMenu" class="fab-menu">
-      <button id="menuNewFolder"><span>📁</span> New Folder</button>
-      <button id="menuFileUpload"><span>📄</span> File Upload</button>
-      <button id="menuFolderUpload"><span>🗂️</span> Folder Upload</button>
+      <button id="menuNewFolder" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/>
+        </svg>
+        <span>New Folder</span>
+      </button>
+      <button id="menuFileUpload" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <span class="menu-label-wrap">
+          <span>File Upload</span>
+          <span class="menu-sub">Ukuran maksimal 5 MB per file</span>
+        </span>
+        <span class="size-badge">Maks. 5 MB</span>
+      </button>
     </div>
-    <button id="fabBtn" class="fab-btn">+ Folder Baru</button>
+    <button id="fabBtn" class="fab-btn" type="button">+ Folder Baru</button>
   </div>
 
   <div id="folderModal" class="modal-backdrop">
@@ -354,8 +459,8 @@
       <h3 id="modalTitle">Folder Arsip Baru</h3>
       <input id="folderNameInput" type="text" placeholder="Contoh: Arsip Kesehatan" />
       <div class="modal-actions">
-        <button id="cancelModal" class="btn-ghost">Batal</button>
-        <button id="saveFolder" class="btn-primary">Simpan</button>
+        <button id="cancelModal" class="btn-ghost" type="button">Batal</button>
+        <button id="saveFolder" class="btn-primary" type="button">Simpan</button>
       </div>
     </div>
   </div>
@@ -364,11 +469,21 @@
     // Ganti dengan URL Web App Google Apps Script kamu
     const API_URL = 'https://script.google.com/macros/s/AKfycbzamk4upjy18-znAJjUKe8oJEQs0JtI2CrOzYj4UjxMmboxLmM4JNcboGzXYGyhSFM/exec';
 
-    const TONES = ['tone-rose', 'tone-peach', 'tone-mauve'];
-    const FOLDER_ICONS = {
-      'arsip kependudukan': '🪪',
-      'arsip pendidikan': '🎓',
-      'arsip pekerjaan': '💼'
+    // Batas maksimal ukuran file (5 MB)
+    const MAX_FILE_SIZE_MB = 5;
+    const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
+    const TONES = ['tone-sage', 'tone-sky', 'tone-peach', 'tone-lavender', 'tone-sand'];
+
+    // Ikon garis monokrom SVG sesuai mockup
+    const ICONS = {
+      folder: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>`,
+      doc: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+      idCard: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>`,
+      gradCap: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
+      briefcase: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>`,
+      fileOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+      imageOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>`
     };
 
     let navStack = []; // [{ id, name, tone }]
@@ -379,22 +494,43 @@
 
     function getToneForFolder(name, idx) {
       const low = (name || '').toLowerCase();
-      if (low.includes('kependudukan')) return 'tone-rose';
-      if (low.includes('pendidikan')) return 'tone-peach';
-      if (low.includes('pekerjaan')) return 'tone-mauve';
+      if (low.includes('kependudukan')) return 'tone-sage';
+      if (low.includes('pendidikan')) return 'tone-sky';
+      if (low.includes('pekerjaan')) return 'tone-peach';
       return TONES[idx % TONES.length];
     }
 
-    function getIconForFolder(name) {
-      const key = (name || '').toLowerCase();
-      return FOLDER_ICONS[key] || '📁';
+    function getIconForFolder(name, isRoot) {
+      if (!isRoot) return ICONS.folder;
+      const low = (name || '').toLowerCase();
+      if (low.includes('kependudukan')) return ICONS.idCard;
+      if (low.includes('pendidikan')) return ICONS.gradCap;
+      if (low.includes('pekerjaan')) return ICONS.briefcase;
+      return ICONS.folder;
     }
 
     function formatSize(bytes) {
-      if (!bytes) return '';
+      if (!bytes && bytes !== 0) return '';
       if (bytes < 1024) return bytes + ' B';
-      if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
+      if (bytes < 1048576) return Math.round(bytes / 1024) + ' KB';
       return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    function showNotice(msg) {
+      const bar = el('noticeBar');
+      if (!msg) {
+        bar.classList.add('hidden');
+        bar.textContent = '';
+        return;
+      }
+      bar.textContent = msg;
+      bar.classList.remove('hidden');
+    }
+
+    function toggleFabMenu(force) {
+      const open = typeof force === 'boolean' ? force : !el('fabMenu').classList.contains('open');
+      el('fabMenu').classList.toggle('open', open);
+      el('fabBackdrop').classList.toggle('open', open);
     }
 
     async function apiGet(params) {
@@ -412,19 +548,23 @@
     }
 
     async function loadFolder(folderId = '') {
-      el('fabMenu').classList.remove('open');
+      toggleFabMenu(false);
       el('content').innerHTML = '<div class="status">Memuat arsip...</div>';
 
-      const data = await apiGet({ action: 'list', folderId });
-      if (!data.ok) {
-        el('content').innerHTML = `<div class="status">Gagal memuat: ${data.error}</div>`;
-        return;
+      try {
+        const data = await apiGet({ action: 'list', folderId });
+        if (!data.ok) {
+          el('content').innerHTML = `<div class="status">Gagal memuat: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+          return;
+        }
+        currentData = data;
+        renderView(data);
+      } catch (err) {
+        el('content').innerHTML = `<div class="status">Koneksi gagal: ${escapeHtml(err.message)}</div>`;
       }
-      currentData = data;
-      renderView(data);
     }
 
-    function renderView(data) {
+    function renderView(data, isSearch = false) {
       const isRoot = data.isRoot;
       el('homeHeader').classList.toggle('hidden', !isRoot);
       el('folderHeader').classList.toggle('hidden', isRoot);
@@ -436,33 +576,34 @@
 
       const activeTone = isRoot
         ? null
-        : (navStack[navStack.length - 1]?.tone || 'tone-rose');
+        : (navStack[navStack.length - 1]?.tone || 'tone-sage');
 
       let html = '<div class="bento-grid">';
 
-      if (isRoot && data.summary) {
+      if (isRoot && !isSearch && data.summary) {
         html += `
-          <div class="card tone-sand" style="cursor:default">
-            <div class="icon-box">📂</div>
+          <div class="card tone-lavender is-static">
+            <div class="icon-box">${ICONS.folder}</div>
             <p class="card-title">Total Kategori</p>
             <p class="card-meta">${data.summary.totalCategories} Kategori</p>
           </div>
-          <div class="card tone-butter" style="cursor:default">
-            <div class="icon-box">📄</div>
+          <div class="card tone-sand is-static">
+            <div class="icon-box">${ICONS.doc}</div>
             <p class="card-title">Total Dokumen</p>
             <p class="card-meta">${data.summary.totalDocuments} File</p>
           </div>
         `;
       }
 
-      data.folders.forEach((f, idx) => {
+      (data.folders || []).forEach((f, idx) => {
         const tone = isRoot ? getToneForFolder(f.name, idx) : activeTone;
-        const icon = isRoot ? getIconForFolder(f.name) : '📁';
+        const icon = getIconForFolder(f.name, isRoot);
+        const countLabel = isRoot ? `${f.fileCount ?? 0} File` : `${f.fileCount ?? 0} file`;
         html += `
-          <div class="card ${tone}" onclick="openFolder('${f.id}', '${escapeAttr(f.name)}', '${tone}')">
+          <div class="card ${tone}" data-folder-id="${escapeAttr(f.id)}" data-folder-name="${escapeAttr(f.name)}" data-folder-tone="${tone}">
             <div class="icon-box">${icon}</div>
             <p class="card-title">${escapeHtml(f.name)}</p>
-            <p class="card-meta">${f.itemCount} Item</p>
+            <p class="card-meta">${countLabel}</p>
           </div>
         `;
       });
@@ -472,53 +613,66 @@
       if (data.files && data.files.length) {
         html += '<div class="file-list">';
         data.files.forEach(fi => {
+          const isImg = String(fi.mimeType || '').includes('image');
           html += `
-            <a class="file-row" href="${fi.url}" target="_blank" rel="noopener">
-              <span class="file-icon">${fi.mimeType?.includes('image') ? '🖼️' : '📄'}</span>
+            <a class="file-row" href="${escapeAttr(fi.url)}" target="_blank" rel="noopener">
+              <span class="file-icon">${isImg ? ICONS.imageOutline : ICONS.fileOutline}</span>
               <span class="file-name">${escapeHtml(fi.name)}</span>
               <span class="file-size">${formatSize(fi.size)}</span>
             </a>
           `;
         });
         html += '</div>';
-      } else if (!isRoot && !data.folders.length) {
-        html += '<div class="status">Folder ini masih kosong. Tekan <b>+ Tambah</b> untuk mulai mengunggah.</div>';
+      } else if (isSearch && (!data.folders || !data.folders.length)) {
+        html += '<div class="status">Arsip tidak ditemukan.</div>';
+      } else if (!isRoot && (!data.folders || !data.folders.length)) {
+        html += `<div class="status">Folder ini masih kosong.<br/>Tekan <b>+ Tambah</b> untuk upload file (maks. ${MAX_FILE_SIZE_MB} MB per file).</div>`;
       }
 
       el('content').innerHTML = html;
+
+      el('content').querySelectorAll('[data-folder-id]').forEach(card => {
+        card.addEventListener('click', () => {
+          const id = card.getAttribute('data-folder-id');
+          const name = card.getAttribute('data-folder-name');
+          const tone = card.getAttribute('data-folder-tone');
+          openFolder(id, name, tone);
+        });
+      });
     }
 
     function openFolder(id, name, tone) {
+      showNotice('');
+      el('searchInput').value = '';
       navStack.push({ id, name, tone });
       loadFolder(id);
     }
 
     el('backBtn').addEventListener('click', () => {
+      showNotice('');
       navStack.pop();
       const prev = navStack[navStack.length - 1];
       loadFolder(prev ? prev.id : '');
     });
 
-    // Tombol + luar vs + dalam
+    el('fabBackdrop').addEventListener('click', () => toggleFabMenu(false));
+
     el('fabBtn').addEventListener('click', () => {
       if (currentData && currentData.isRoot) {
         openNewFolderModal('Folder Arsip Baru');
       } else {
-        el('fabMenu').classList.toggle('open');
+        toggleFabMenu();
       }
     });
 
     el('menuNewFolder').addEventListener('click', () => {
-      el('fabMenu').classList.remove('open');
+      toggleFabMenu(false);
       openNewFolderModal('Sub-Folder Baru');
     });
+
     el('menuFileUpload').addEventListener('click', () => {
-      el('fabMenu').classList.remove('open');
+      toggleFabMenu(false);
       el('fileInput').click();
-    });
-    el('menuFolderUpload').addEventListener('click', () => {
-      el('fabMenu').classList.remove('open');
-      el('folderInput').click();
     });
 
     function openNewFolderModal(title) {
@@ -527,7 +681,11 @@
       el('folderModal').classList.add('open');
       setTimeout(() => el('folderNameInput').focus(), 50);
     }
+
     el('cancelModal').addEventListener('click', () => el('folderModal').classList.remove('open'));
+    el('folderModal').addEventListener('click', e => {
+      if (e.target === el('folderModal')) el('folderModal').classList.remove('open');
+    });
 
     el('saveFolder').addEventListener('click', async () => {
       const name = el('folderNameInput').value.trim();
@@ -537,9 +695,15 @@
       try {
         const parentId = currentData?.currentFolder?.id || '';
         const res = await apiPost({ action: 'createFolder', parentId, name });
-        if (!res.ok) alert(res.error || 'Gagal membuat folder');
+        if (!res.ok) {
+          showNotice(res.error || 'Gagal membuat folder.');
+        } else {
+          showNotice('');
+        }
         el('folderModal').classList.remove('open');
         await loadFolder(currentData?.isRoot ? '' : parentId);
+      } catch (err) {
+        showNotice('Gagal menyimpan folder: ' + err.message);
       } finally {
         el('saveFolder').disabled = false;
         el('saveFolder').textContent = 'Simpan';
@@ -549,27 +713,61 @@
     async function handleUploadFiles(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
-      const parentId = currentData?.currentFolder?.id || '';
-      el('content').innerHTML = `<div class="status">Mengunggah ${files.length} file...</div>`;
 
-      for (const file of files) {
-        const base64 = await fileToBase64(file);
-        await apiPost({
-          action: 'uploadFile',
-          parentId,
-          fileName: file.name,
-          mimeType: file.type,
-          relativePath: file.webkitRelativePath || '',
-          dataBase64: base64
-        });
-      }
+      const validFiles = [];
+      const rejected = [];
+
+      files.forEach(file => {
+        if (file.size > MAX_FILE_SIZE_BYTES) {
+          rejected.push(`${file.name} (${formatSize(file.size)})`);
+        } else {
+          validFiles.push(file);
+        }
+      });
+
       el('fileInput').value = '';
-      el('folderInput').value = '';
+
+      if (rejected.length) {
+        showNotice(`Dilewati karena melebihi batas maks. ${MAX_FILE_SIZE_MB} MB: ${rejected.join(', ')}`);
+      } else {
+        showNotice('');
+      }
+
+      if (!validFiles.length) return;
+
+      const parentId = currentData?.currentFolder?.id || '';
+      const errors = [];
+
+      for (let i = 0; i < validFiles.length; i++) {
+        const file = validFiles[i];
+        el('content').innerHTML = `<div class="status">Mengunggah (${i + 1}/${validFiles.length}):<br/><b>${escapeHtml(file.name)}</b></div>`;
+        try {
+          const base64 = await fileToBase64(file);
+          const res = await apiPost({
+            action: 'uploadFile',
+            parentId,
+            fileName: file.name,
+            fileSize: file.size,
+            mimeType: file.type,
+            dataBase64: base64
+          });
+          if (!res.ok) {
+            errors.push(`${file.name}: ${res.error || 'Gagal upload'}`);
+          }
+        } catch (err) {
+          errors.push(`${file.name}: ${err.message}`);
+        }
+      }
+
+      if (errors.length) {
+        const prev = rejected.length ? el('noticeBar').textContent + ' | ' : '';
+        showNotice(prev + 'Gagal unggah: ' + errors.join(', '));
+      }
+
       await loadFolder(currentData?.isRoot ? '' : parentId);
     }
 
     el('fileInput').addEventListener('change', e => handleUploadFiles(e.target.files));
-    el('folderInput').addEventListener('change', e => handleUploadFiles(e.target.files));
 
     function fileToBase64(file) {
       return new Promise((resolve, reject) => {
@@ -583,10 +781,20 @@
     el('searchInput').addEventListener('input', e => {
       clearTimeout(searchTimer);
       const q = e.target.value.trim();
-      if (!q) { loadFolder(''); return; }
+      if (!q) {
+        showNotice('');
+        loadFolder('');
+        return;
+      }
       searchTimer = setTimeout(async () => {
-        const res = await apiGet({ action: 'search', q });
-        if (res.ok) renderView({ isRoot: true, folders: res.folders, files: res.files });
+        try {
+          const res = await apiGet({ action: 'search', q });
+          if (res.ok) {
+            renderView({ isRoot: true, folders: res.folders, files: res.files }, true);
+          }
+        } catch (err) {
+          showNotice('Pencarian gagal: ' + err.message);
+        }
       }, 350);
     });
 
@@ -596,7 +804,9 @@
       }[m]));
     }
     function escapeAttr(s) {
-      return String(s).replace(/'/g, "\\'");
+      return String(s).replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
     }
 
     loadFolder('');
