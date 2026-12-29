@@ -5,9 +5,9 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#F4F2F6",
-  "theme_color": "#334155",
+  "theme_color": "#0F172A",
   "icons": [
     {
       "src": "./icon-192.png",
