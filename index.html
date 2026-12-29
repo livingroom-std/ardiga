@@ -1784,13 +1784,15 @@
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, m => ({
-        '&':'&','<':'<','>':'>','"':'"',"'":'''
+        '&': '&' + 'amp;',
+        '<': '&' + 'lt;',
+        '>': '&' + 'gt;',
+        '"': '&' + 'quot;',
+        "'": '&' + '#39;'
       }[m]));
-    }
-    function escapeAttr(s) {
-      return String(s).replace(/[&<>"']/g, m => ({
-        '&':'&','<':'<','>':'>','"':'"',"'":'''
-      }[m]));
+     }
+     function escapeAttr(s) {
+       return escapeHtml(s);
     }
 
     if ('serviceWorker' in navigator) {
