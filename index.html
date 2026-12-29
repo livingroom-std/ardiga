@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#334155" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ARDIGA" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>ARDIGA - Arsip Digital Keluarga</title>
   <style>
     :root {
@@ -30,6 +37,9 @@
       --peach-icon: #F2D5C2;
       --peach-border: #EEDBC9;
 
+      --danger: #9F1239;
+      --danger-bg: #FDECEF;
+
       --slate-btn: #334155;
       --text-main: #1E293B;
       --text-muted: #5B6573;
@@ -39,14 +49,16 @@
       --radius-row: 14px;
       --radius-icon: 12px;
       --shadow-card: 0 4px 14px rgba(15, 23, 42, 0.045);
-      --shadow-menu: 0 12px 30px rgba(15, 23, 42, 0.10);
+      --shadow-menu: 0 12px 30px rgba(15, 23, 42, 0.12);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      touch-action: manipulation;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-mist);
       color: var(--text-main);
       min-height: 100vh;
@@ -55,11 +67,17 @@
     .app {
       max-width: 560px;
       margin: 0 auto;
-      padding: 22px 18px 116px;
+      padding: 22px 18px 118px;
       min-height: 100vh;
     }
 
     header.home-header { margin-bottom: 16px; }
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
     .brand {
       font-size: 26px;
       font-weight: 800;
@@ -72,31 +90,57 @@
       color: var(--text-muted);
       margin: 2px 0 16px;
     }
-
-    .folder-header {
+    .header-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
+      gap: 6px;
+      flex-shrink: 0;
     }
-    .back-btn {
-      border: none;
+
+    .icon-btn {
+      border: 1px solid transparent;
       background: transparent;
       color: var(--text-main);
       width: 36px;
       height: 36px;
-      margin-left: -6px;
       border-radius: 50%;
       display: grid;
       place-items: center;
       cursor: pointer;
+      touch-action: manipulation;
       transition: background 0.15s ease;
     }
-    .back-btn:active { background: rgba(51, 65, 85, 0.08); }
+    .icon-btn:active { background: rgba(51, 65, 85, 0.1); }
+    .icon-btn.spinning svg { animation: spin 0.7s linear infinite; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .back-btn { margin-left: -6px; }
     .folder-title {
       font-size: 20px;
       font-weight: 700;
       margin: 0;
+      flex: 1;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -142,13 +186,14 @@
       box-shadow: var(--shadow-card);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       min-height: 132px;
     }
-    .card:active { transform: scale(0.98); }
+    .card:active { transform: scale(0.975); }
     .card.is-static { cursor: default; }
     .card.is-static:active { transform: none; }
 
@@ -175,7 +220,6 @@
       margin: 0;
     }
 
-    /* Palet Soft Pastel Bento */
     .tone-lavender { background: var(--lavender); border-color: var(--lavender-border); }
     .tone-lavender .icon-box { background: var(--lavender-icon); }
 
@@ -201,21 +245,35 @@
       background: var(--ivory);
       border: 1px solid var(--ivory-border);
       border-radius: var(--radius-row);
-      padding: 13px 15px;
+      padding: 4px 6px 4px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+    }
+    .file-main {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 12px;
+      padding: 9px 0;
       text-decoration: none;
       color: var(--text-main);
-      box-shadow: var(--shadow-card);
-      transition: transform 0.12s ease;
+      touch-action: manipulation;
     }
-    .file-row:active { transform: scale(0.99); }
     .file-icon {
       display: grid;
       place-items: center;
       color: var(--icon-stroke);
       flex-shrink: 0;
+    }
+    .file-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
     .file-name {
       font-size: 14px;
@@ -223,22 +281,27 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      flex: 1;
     }
     .file-size {
       font-size: 11px;
+      color: var(--text-muted);
+    }
+    .file-more-btn {
+      width: 36px;
+      height: 36px;
       color: var(--text-muted);
       flex-shrink: 0;
     }
 
     /* Bottom Floating Action Bar */
-    .fab-backdrop {
+    .overlay-backdrop {
       position: fixed;
       inset: 0;
       z-index: 25;
       display: none;
     }
-    .fab-backdrop.open { display: block; }
+    .overlay-backdrop.open { display: block; }
+    .overlay-backdrop.dim { background: rgba(30, 41, 59, 0.30); z-index: 40; }
 
     .fab-wrap {
       position: fixed;
@@ -264,7 +327,9 @@
     }
     .fab-menu.open { display: block; }
 
-    .fab-menu button {
+    .fab-menu button,
+    .sheet-actions button,
+    .sheet-actions a {
       width: 100%;
       border: none;
       background: transparent;
@@ -273,15 +338,21 @@
       font-size: 14px;
       font-weight: 600;
       text-align: left;
+      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      touch-action: manipulation;
     }
-    .fab-menu button:active { background: rgba(51, 65, 85, 0.06); }
-    .fab-menu button + button {
+    .fab-menu button:active,
+    .sheet-actions button:active,
+    .sheet-actions a:active { background: rgba(51, 65, 85, 0.06); }
+    .fab-menu button + button,
+    .sheet-actions > * + * {
       border-top: 1px solid var(--ivory-border);
     }
+
     .menu-label-wrap {
       display: flex;
       flex-direction: column;
@@ -316,12 +387,50 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 8px 20px rgba(51, 65, 85, 0.24);
-      transition: transform 0.12s ease;
+      transition: transform 0.1s ease;
     }
-    .fab-btn:active { transform: scale(0.985); }
+    .fab-btn:active { transform: scale(0.98); }
 
-    /* Modal New Folder */
+    /* Bottom Sheet Aksi File */
+    .file-sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 528px;
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-menu);
+      z-index: 45;
+      overflow: hidden;
+      display: none;
+    }
+    .file-sheet.open { display: block; }
+    .sheet-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--ivory-border);
+      background: var(--sand);
+    }
+    .sheet-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 2px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .sheet-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .sheet-danger { color: var(--danger) !important; }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -330,7 +439,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 50;
+      z-index: 55;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
@@ -342,7 +451,13 @@
       padding: 20px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
     }
-    .modal h3 { margin: 0 0 12px; font-size: 17px; color: var(--text-main); }
+    .modal h3 { margin: 0 0 10px; font-size: 17px; color: var(--text-main); }
+    .modal p.modal-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
     .modal input {
       width: 100%;
       padding: 12px 14px;
@@ -351,14 +466,21 @@
       background: #FFFFFF;
       color: var(--text-main);
       font-size: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 6px;
       outline: none;
     }
     .modal input:focus { border-color: var(--slate-btn); }
+    .modal-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      line-height: 1.35;
+    }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
+      margin-top: 8px;
     }
     .btn-ghost {
       border: 1px solid var(--ivory-border);
@@ -368,6 +490,7 @@
       border-radius: 999px;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
     }
     .btn-primary {
       border: none;
@@ -377,6 +500,17 @@
       border-radius: 999px;
       font-weight: 600;
       cursor: pointer;
+      touch-action: manipulation;
+    }
+    .btn-danger {
+      border: none;
+      background: var(--danger);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
     .status {
@@ -386,16 +520,41 @@
       padding: 28px 12px;
       line-height: 1.5;
     }
-    .notice-bar {
-      background: var(--peach);
-      border: 1px solid var(--peach-border);
-      color: var(--text-main);
+    .notice-bar, .upload-banner {
       font-size: 12.5px;
       padding: 11px 14px;
       border-radius: 12px;
       margin-bottom: 14px;
       line-height: 1.4;
+      color: var(--text-main);
     }
+    .notice-bar {
+      background: var(--peach);
+      border: 1px solid var(--peach-border);
+    }
+    .upload-banner {
+      background: var(--sky);
+      border: 1px solid var(--sky-border);
+      font-weight: 600;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%);
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
+      z-index: 60;
+      max-width: calc(100% - 40px);
+      text-align: center;
+      display: none;
+    }
+    .toast.open { display: block; }
     .hidden { display: none !important; }
     svg { display: block; flex-shrink: 0; }
   </style>
@@ -403,8 +562,20 @@
 <body>
   <div class="app">
     <header id="homeHeader" class="home-header">
-      <h1 class="brand">ARDIGA</h1>
-      <p class="subtitle">Arsip Digital Keluarga</p>
+      <div class="header-top">
+        <div>
+          <h1 class="brand">ARDIGA</h1>
+          <p class="subtitle">Arsip Digital Keluarga</p>
+        </div>
+        <div class="header-actions">
+          <span id="syncBadgeHome" class="sync-pill hidden">Menyinkronkan...</span>
+          <button id="refreshHomeBtn" class="icon-btn" type="button" aria-label="Segarkan data" title="Segarkan data">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
       <div class="search-box">
         <span class="search-icon" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -416,22 +587,32 @@
     </header>
 
     <header id="folderHeader" class="folder-header hidden">
-      <button class="back-btn" id="backBtn" aria-label="Kembali">
+      <button class="icon-btn back-btn" id="backBtn" type="button" aria-label="Kembali">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
         </svg>
       </button>
       <h2 class="folder-title" id="folderTitle">Folder</h2>
+      <div class="header-actions">
+        <span id="syncBadgeFolder" class="sync-pill hidden">Menyinkronkan...</span>
+        <button id="refreshFolderBtn" class="icon-btn" type="button" aria-label="Segarkan folder" title="Segarkan folder">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <div id="noticeBar" class="notice-bar hidden"></div>
+    <div id="uploadBanner" class="upload-banner hidden"></div>
     <div id="content"></div>
   </div>
 
-  <!-- Input tersembunyi khusus File Upload (maks. 5 MB) -->
+  <!-- Input File Upload (maks. 5 MB) -->
   <input type="file" id="fileInput" multiple hidden />
 
-  <div id="fabBackdrop" class="fab-backdrop"></div>
+  <!-- Floating Action Bar -->
+  <div id="fabBackdrop" class="overlay-backdrop"></div>
   <div class="fab-wrap">
     <div id="fabMenu" class="fab-menu">
       <button id="menuNewFolder" type="button">
@@ -454,6 +635,36 @@
     <button id="fabBtn" class="fab-btn" type="button">+ Folder Baru</button>
   </div>
 
+  <!-- Action Sheet untuk File (Buka / Ganti Nama / Hapus) -->
+  <div id="fileSheetBackdrop" class="overlay-backdrop dim"></div>
+  <div id="fileSheet" class="file-sheet">
+    <div class="sheet-head">
+      <p id="sheetFileName" class="sheet-title">Nama File</p>
+      <p id="sheetFileMeta" class="sheet-meta">0 KB</p>
+    </div>
+    <div class="sheet-actions">
+      <a id="sheetOpenFile" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+        </svg>
+        <span>Buka File</span>
+      </a>
+      <button id="sheetRenameFile" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>
+        </svg>
+        <span>Ganti Nama</span>
+      </button>
+      <button id="sheetDeleteFile" type="button" class="sheet-danger">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+        </svg>
+        <span>Hapus File</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Folder Baru -->
   <div id="folderModal" class="modal-backdrop">
     <div class="modal">
       <h3 id="modalTitle">Folder Arsip Baru</h3>
@@ -465,17 +676,42 @@
     </div>
   </div>
 
+  <!-- Modal Rename File -->
+  <div id="renameModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Ganti Nama File</h3>
+      <input id="renameInput" type="text" placeholder="Nama file baru" />
+      <p class="modal-hint">Pertahankan ekstensi file (mis. .pdf, .jpg) agar tetap mudah dibuka.</p>
+      <div class="modal-actions">
+        <button id="cancelRename" class="btn-ghost" type="button">Batal</button>
+        <button id="saveRename" class="btn-primary" type="button">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hapus File -->
+  <div id="deleteModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Hapus File?</h3>
+      <p class="modal-desc">File <b id="deleteFileName"></b> akan dipindahkan ke <b>Sampah Google Drive</b> dan masih bisa dipulihkan dalam 30 hari.</p>
+      <div class="modal-actions">
+        <button id="cancelDelete" class="btn-ghost" type="button">Batal</button>
+        <button id="confirmDelete" class="btn-danger" type="button">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
   <script>
     // Ganti dengan URL Web App Google Apps Script kamu
     const API_URL = 'https://script.google.com/macros/s/AKfycbzamk4upjy18-znAJjUKe8oJEQs0JtI2CrOzYj4UjxMmboxLmM4JNcboGzXYGyhSFM/exec';
 
-    // Batas maksimal ukuran file (5 MB)
     const MAX_FILE_SIZE_MB = 5;
     const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
-
+    const CACHE_PREFIX = 'ardiga_cache_v2_';
     const TONES = ['tone-sage', 'tone-sky', 'tone-peach', 'tone-lavender', 'tone-sand'];
 
-    // Ikon garis monokrom SVG sesuai mockup
     const ICONS = {
       folder: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>`,
       doc: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
@@ -483,14 +719,73 @@
       gradCap: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>`,
       briefcase: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>`,
       fileOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
-      imageOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>`
+      imageOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>`,
+      moreDots: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>`
     };
 
+    const memCache = new Map();
     let navStack = []; // [{ id, name, tone }]
     let currentData = null;
+    let activeFolderId = '';
+    let activeRequestSeq = 0;
+    let activeSheetFile = null;
+    let isSearchView = false;
     let searchTimer = null;
+    let toastTimer = null;
 
     const el = id => document.getElementById(id);
+
+    function cacheKey(folderId) {
+      return CACHE_PREFIX + (folderId || '__ROOT__');
+    }
+
+    function getCachedFolder(folderId) {
+      const k = cacheKey(folderId);
+      if (memCache.has(k)) return memCache.get(k);
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        memCache.set(k, parsed);
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setCachedFolder(folderId, data) {
+      const k = cacheKey(folderId);
+      memCache.set(k, data);
+      try {
+        localStorage.setItem(k, JSON.stringify(data));
+      } catch (e) {
+        // Quota localStorage penuh — abaikan dengan aman
+      }
+    }
+
+    function adjustCachedFileCounts(delta) {
+      if (!delta) return;
+      const rootCache = getCachedFolder('');
+      if (rootCache && rootCache.summary) {
+        rootCache.summary.totalDocuments = Math.max(0, (rootCache.summary.totalDocuments || 0) + delta);
+        if (navStack.length && rootCache.folders) {
+          const topFolder = rootCache.folders.find(f => f.id === navStack[0].id);
+          if (topFolder) topFolder.fileCount = Math.max(0, (topFolder.fileCount || 0) + delta);
+        }
+        setCachedFolder('', rootCache);
+      }
+      for (let i = 0; i < navStack.length - 1; i++) {
+        const anc = getCachedFolder(navStack[i].id);
+        const child = navStack[i + 1];
+        if (anc && anc.folders) {
+          const match = anc.folders.find(f => f.id === child.id);
+          if (match) {
+            match.fileCount = Math.max(0, (match.fileCount || 0) + delta);
+            setCachedFolder(navStack[i].id, anc);
+          }
+        }
+      }
+    }
 
     function getToneForFolder(name, idx) {
       const low = (name || '').toLowerCase();
@@ -516,6 +811,14 @@
       return (bytes / 1048576).toFixed(1) + ' MB';
     }
 
+    function showToast(msg) {
+      const t = el('toast');
+      t.textContent = msg;
+      t.classList.add('open');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('open'), 2600);
+    }
+
     function showNotice(msg) {
       const bar = el('noticeBar');
       if (!msg) {
@@ -527,10 +830,31 @@
       bar.classList.remove('hidden');
     }
 
+    function setSyncing(flag) {
+      el('syncBadgeHome').classList.toggle('hidden', !flag);
+      el('syncBadgeFolder').classList.toggle('hidden', !flag);
+      el('refreshHomeBtn').classList.toggle('spinning', flag);
+      el('refreshFolderBtn').classList.toggle('spinning', flag);
+    }
+
     function toggleFabMenu(force) {
       const open = typeof force === 'boolean' ? force : !el('fabMenu').classList.contains('open');
       el('fabMenu').classList.toggle('open', open);
       el('fabBackdrop').classList.toggle('open', open);
+    }
+
+    function closeFileSheet() {
+      el('fileSheet').classList.remove('open');
+      el('fileSheetBackdrop').classList.remove('open');
+    }
+
+    function openFileSheet(fileObj) {
+      activeSheetFile = fileObj;
+      el('sheetFileName').textContent = fileObj.name;
+      el('sheetFileMeta').textContent = formatSize(fileObj.size) || 'Dokumen Drive';
+      el('sheetOpenFile').href = fileObj.url || '#';
+      el('fileSheet').classList.add('open');
+      el('fileSheetBackdrop').classList.add('open');
     }
 
     async function apiGet(params) {
@@ -547,20 +871,63 @@
       return res.json();
     }
 
-    async function loadFolder(folderId = '') {
+    // Stale-While-Revalidate: tampilkan cache instan, lalu sinkron di latar belakang
+    async function loadFolder(folderId = '', opts = {}) {
       toggleFabMenu(false);
-      el('content').innerHTML = '<div class="status">Memuat arsip...</div>';
+      closeFileSheet();
+      isSearchView = false;
+      activeFolderId = folderId;
+      const reqSeq = ++activeRequestSeq;
+
+      const cached = getCachedFolder(folderId);
+      const cachedJson = cached ? JSON.stringify(cached) : '';
+
+      if (cached) {
+        currentData = cached;
+        renderView(cached, false);
+        setSyncing(true);
+      } else {
+        currentData = null;
+        el('content').innerHTML = '<div class="status">Memuat arsip...</div>';
+        setSyncing(false);
+      }
 
       try {
-        const data = await apiGet({ action: 'list', folderId });
+        const params = { action: 'list', folderId };
+        if (opts.forceRefresh) params.force = '1';
+
+        const data = await apiGet(params);
         if (!data.ok) {
-          el('content').innerHTML = `<div class="status">Gagal memuat: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+          if (reqSeq === activeRequestSeq) {
+            if (!cached) {
+              el('content').innerHTML = `<div class="status">Gagal memuat: ${escapeHtml(data.error || 'Unknown error')}</div>`;
+            } else {
+              showNotice('Gagal menyinkronkan: ' + (data.error || 'Unknown error'));
+            }
+          }
           return;
         }
-        currentData = data;
-        renderView(data);
+
+        setCachedFolder(folderId, data);
+
+        if (reqSeq === activeRequestSeq) {
+          const freshJson = JSON.stringify(data);
+          currentData = data;
+          if (!cached || freshJson !== cachedJson || opts.forceRefresh) {
+            renderView(data, false);
+          }
+          if (opts.forceRefresh) showToast('Data diperbarui');
+        }
       } catch (err) {
-        el('content').innerHTML = `<div class="status">Koneksi gagal: ${escapeHtml(err.message)}</div>`;
+        if (reqSeq === activeRequestSeq) {
+          if (!cached) {
+            el('content').innerHTML = `<div class="status">Koneksi gagal: ${escapeHtml(err.message)}</div>`;
+          } else {
+            showToast('Menampilkan data tersimpan');
+          }
+        }
+      } finally {
+        if (reqSeq === activeRequestSeq) setSyncing(false);
       }
     }
 
@@ -570,7 +937,7 @@
       el('folderHeader').classList.toggle('hidden', isRoot);
       el('fabBtn').textContent = isRoot ? '+ Folder Baru' : '+ Tambah';
 
-      if (!isRoot) {
+      if (!isRoot && data.currentFolder) {
         el('folderTitle').textContent = data.currentFolder.name;
       }
 
@@ -615,11 +982,18 @@
         data.files.forEach(fi => {
           const isImg = String(fi.mimeType || '').includes('image');
           html += `
-            <a class="file-row" href="${escapeAttr(fi.url)}" target="_blank" rel="noopener">
-              <span class="file-icon">${isImg ? ICONS.imageOutline : ICONS.fileOutline}</span>
-              <span class="file-name">${escapeHtml(fi.name)}</span>
-              <span class="file-size">${formatSize(fi.size)}</span>
-            </a>
+            <div class="file-row">
+              <a class="file-main" href="${escapeAttr(fi.url)}" target="_blank" rel="noopener">
+                <span class="file-icon">${isImg ? ICONS.imageOutline : ICONS.fileOutline}</span>
+                <span class="file-info">
+                  <span class="file-name">${escapeHtml(fi.name)}</span>
+                  <span class="file-size">${formatSize(fi.size)}</span>
+                </span>
+              </a>
+              <button class="icon-btn file-more-btn" type="button" data-file-id="${escapeAttr(fi.id)}" aria-label="Opsi file">
+                ${ICONS.moreDots}
+              </button>
+            </div>
           `;
         });
         html += '</div>';
@@ -633,10 +1007,21 @@
 
       el('content').querySelectorAll('[data-folder-id]').forEach(card => {
         card.addEventListener('click', () => {
-          const id = card.getAttribute('data-folder-id');
-          const name = card.getAttribute('data-folder-name');
-          const tone = card.getAttribute('data-folder-tone');
-          openFolder(id, name, tone);
+          openFolder(
+            card.dataset.folderId,
+            card.dataset.folderName,
+            card.dataset.folderTone
+          );
+        });
+      });
+
+      el('content').querySelectorAll('.file-more-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          const fid = btn.dataset.fileId;
+          const fileObj = (currentData?.files || []).find(item => item.id === fid);
+          if (fileObj) openFileSheet(fileObj);
         });
       });
     }
@@ -645,21 +1030,51 @@
       showNotice('');
       el('searchInput').value = '';
       navStack.push({ id, name, tone });
+      history.pushState({ isArdiga: true, navStack: [...navStack] }, '');
       loadFolder(id);
     }
 
     el('backBtn').addEventListener('click', () => {
       showNotice('');
-      navStack.pop();
+      if (history.state?.isArdiga && navStack.length > 0) {
+        history.back();
+      } else {
+        navStack.pop();
+        const prev = navStack[navStack.length - 1];
+        loadFolder(prev ? prev.id : '');
+      }
+    });
+
+    window.addEventListener('popstate', e => {
+      toggleFabMenu(false);
+      closeFileSheet();
+      el('folderModal').classList.remove('open');
+      el('renameModal').classList.remove('open');
+      el('deleteModal').classList.remove('open');
+
+      navStack = e.state?.navStack ? [...e.state.navStack] : [];
       const prev = navStack[navStack.length - 1];
       loadFolder(prev ? prev.id : '');
     });
 
+    el('refreshHomeBtn').addEventListener('click', () => {
+      el('searchInput').value = '';
+      loadFolder('', { forceRefresh: true });
+    });
+    el('refreshFolderBtn').addEventListener('click', () => {
+      loadFolder(activeFolderId, { forceRefresh: true });
+    });
+
     el('fabBackdrop').addEventListener('click', () => toggleFabMenu(false));
+    el('fileSheetBackdrop').addEventListener('click', closeFileSheet);
+    el('sheetOpenFile').addEventListener('click', () => setTimeout(closeFileSheet, 150));
 
     el('fabBtn').addEventListener('click', () => {
-      if (currentData && currentData.isRoot) {
+      if (currentData && currentData.isRoot && !isSearchView) {
         openNewFolderModal('Folder Arsip Baru');
+      } else if (isSearchView) {
+        el('searchInput').value = '';
+        loadFolder('');
       } else {
         toggleFabMenu();
       }
@@ -675,6 +1090,7 @@
       el('fileInput').click();
     });
 
+    // === BUAT FOLDER ===
     function openNewFolderModal(title) {
       el('modalTitle').textContent = title;
       el('folderNameInput').value = '';
@@ -699,9 +1115,18 @@
           showNotice(res.error || 'Gagal membuat folder.');
         } else {
           showNotice('');
+          if (currentData && !isSearchView) {
+            currentData.folders = [...(currentData.folders || []), res.folder]
+              .sort((a, b) => a.name.localeCompare(b.name));
+            if (currentData.isRoot && currentData.summary) {
+              currentData.summary.totalCategories = currentData.folders.length;
+            }
+            setCachedFolder(activeFolderId, currentData);
+            renderView(currentData, false);
+          }
+          showToast('Folder berhasil dibuat');
         }
         el('folderModal').classList.remove('open');
-        await loadFolder(currentData?.isRoot ? '' : parentId);
       } catch (err) {
         showNotice('Gagal menyimpan folder: ' + err.message);
       } finally {
@@ -710,6 +1135,107 @@
       }
     });
 
+    // === RENAME FILE (Optimistic UI) ===
+    el('sheetRenameFile').addEventListener('click', () => {
+      if (!activeSheetFile) return;
+      closeFileSheet();
+      const input = el('renameInput');
+      input.value = activeSheetFile.name;
+      el('renameModal').classList.add('open');
+      setTimeout(() => {
+        input.focus();
+        const dotIdx = input.value.lastIndexOf('.');
+        if (dotIdx > 0) input.setSelectionRange(0, dotIdx);
+        else input.select();
+      }, 60);
+    });
+
+    el('cancelRename').addEventListener('click', () => el('renameModal').classList.remove('open'));
+    el('renameModal').addEventListener('click', e => {
+      if (e.target === el('renameModal')) el('renameModal').classList.remove('open');
+    });
+
+    el('saveRename').addEventListener('click', async () => {
+      const target = activeSheetFile;
+      const newName = el('renameInput').value.trim();
+      el('renameModal').classList.remove('open');
+      if (!target || !newName || newName === target.name) return;
+
+      const folderSnapshot = activeFolderId;
+      const oldName = target.name;
+
+      // Update UI langsung
+      target.name = newName;
+      if (currentData?.files) {
+        currentData.files.sort((a, b) => a.name.localeCompare(b.name));
+        if (!isSearchView) setCachedFolder(folderSnapshot, currentData);
+        renderView(currentData, isSearchView);
+      }
+      showToast('Nama file diperbarui');
+
+      try {
+        const res = await apiPost({ action: 'renameFile', fileId: target.id, newName });
+        if (!res.ok) throw new Error(res.error || 'Gagal mengganti nama');
+      } catch (err) {
+        // Rollback jika server gagal
+        target.name = oldName;
+        if (currentData?.files) {
+          currentData.files.sort((a, b) => a.name.localeCompare(b.name));
+          if (!isSearchView) setCachedFolder(folderSnapshot, currentData);
+          renderView(currentData, isSearchView);
+        }
+        showNotice('Gagal mengganti nama: ' + err.message);
+      }
+    });
+
+    // === HAPUS FILE (Optimistic UI, ke Sampah Google Drive) ===
+    el('sheetDeleteFile').addEventListener('click', () => {
+      if (!activeSheetFile) return;
+      closeFileSheet();
+      el('deleteFileName').textContent = activeSheetFile.name;
+      el('deleteModal').classList.add('open');
+    });
+
+    el('cancelDelete').addEventListener('click', () => el('deleteModal').classList.remove('open'));
+    el('deleteModal').addEventListener('click', e => {
+      if (e.target === el('deleteModal')) el('deleteModal').classList.remove('open');
+    });
+
+    el('confirmDelete').addEventListener('click', async () => {
+      const target = activeSheetFile;
+      el('deleteModal').classList.remove('open');
+      if (!target) return;
+
+      const folderSnapshot = activeFolderId;
+      const prevFiles = currentData?.files ? [...currentData.files] : [];
+
+      if (currentData?.files) {
+        currentData.files = currentData.files.filter(f => f.id !== target.id);
+        if (!isSearchView) {
+          setCachedFolder(folderSnapshot, currentData);
+          adjustCachedFileCounts(-1);
+        }
+        renderView(currentData, isSearchView);
+      }
+      showToast('File dipindahkan ke Sampah');
+
+      try {
+        const res = await apiPost({ action: 'deleteFile', fileId: target.id });
+        if (!res.ok) throw new Error(res.error || 'Gagal menghapus file');
+      } catch (err) {
+        if (currentData) {
+          currentData.files = prevFiles;
+          if (!isSearchView) {
+            setCachedFolder(folderSnapshot, currentData);
+            adjustCachedFileCounts(1);
+          }
+          renderView(currentData, isSearchView);
+        }
+        showNotice('Gagal menghapus file: ' + err.message);
+      }
+    });
+
+    // === UPLOAD FILE (Tanpa mengosongkan daftar) ===
     async function handleUploadFiles(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
@@ -736,11 +1262,15 @@
       if (!validFiles.length) return;
 
       const parentId = currentData?.currentFolder?.id || '';
+      const banner = el('uploadBanner');
       const errors = [];
+      let uploadedCount = 0;
+
+      banner.classList.remove('hidden');
 
       for (let i = 0; i < validFiles.length; i++) {
         const file = validFiles[i];
-        el('content').innerHTML = `<div class="status">Mengunggah (${i + 1}/${validFiles.length}):<br/><b>${escapeHtml(file.name)}</b></div>`;
+        banner.textContent = `Mengunggah (${i + 1}/${validFiles.length}): ${file.name}...`;
         try {
           const base64 = await fileToBase64(file);
           const res = await apiPost({
@@ -753,18 +1283,30 @@
           });
           if (!res.ok) {
             errors.push(`${file.name}: ${res.error || 'Gagal upload'}`);
+          } else {
+            uploadedCount++;
+            if (currentData && activeFolderId === parentId && !isSearchView) {
+              currentData.files = [...(currentData.files || []), res.file]
+                .sort((a, b) => a.name.localeCompare(b.name));
+              setCachedFolder(activeFolderId, currentData);
+              adjustCachedFileCounts(1);
+              renderView(currentData, false);
+            }
           }
         } catch (err) {
           errors.push(`${file.name}: ${err.message}`);
         }
       }
 
+      banner.classList.add('hidden');
+
       if (errors.length) {
         const prev = rejected.length ? el('noticeBar').textContent + ' | ' : '';
         showNotice(prev + 'Gagal unggah: ' + errors.join(', '));
       }
-
-      await loadFolder(currentData?.isRoot ? '' : parentId);
+      if (uploadedCount > 0) {
+        showToast(`${uploadedCount} file berhasil diunggah`);
+      }
     }
 
     el('fileInput').addEventListener('change', e => handleUploadFiles(e.target.files));
@@ -778,6 +1320,7 @@
       });
     }
 
+    // === PENCARIAN ===
     el('searchInput').addEventListener('input', e => {
       clearTimeout(searchTimer);
       const q = e.target.value.trim();
@@ -786,14 +1329,20 @@
         loadFolder('');
         return;
       }
+      const reqSeq = ++activeRequestSeq;
       searchTimer = setTimeout(async () => {
+        setSyncing(true);
         try {
           const res = await apiGet({ action: 'search', q });
-          if (res.ok) {
-            renderView({ isRoot: true, folders: res.folders, files: res.files }, true);
+          if (res.ok && reqSeq === activeRequestSeq) {
+            isSearchView = true;
+            currentData = { isRoot: true, folders: res.folders, files: res.files };
+            renderView(currentData, true);
           }
         } catch (err) {
-          showNotice('Pencarian gagal: ' + err.message);
+          if (reqSeq === activeRequestSeq) showNotice('Pencarian gagal: ' + err.message);
+        } finally {
+          if (reqSeq === activeRequestSeq) setSyncing(false);
         }
       }, 350);
     });
@@ -809,6 +1358,14 @@
       }[m]));
     }
 
+    // Registrasi Service Worker PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    history.replaceState({ isArdiga: true, navStack: [] }, '');
     loadFolder('');
   </script>
 </body>
