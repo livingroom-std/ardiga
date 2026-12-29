@@ -701,6 +701,18 @@
   </style>
 </head>
 <body>
+  <div id="installBanner" class="install-banner hidden" role="dialog" aria-label="Instal aplikasi ARDIGA">
+  <img class="install-icon" src="./icon-192.png" alt="ARDIGA" onerror="this.src='./icon.svg'" />
+  <div class="install-info">
+    <p class="install-title">Instal ARDIGA</p>
+    <p class="install-sub">Pasang ke layar utama agar lebih cepat dibuka</p>
+  </div>
+  <div class="install-actions">
+    <button id="installLaterBtn" class="install-btn-no" type="button">Nanti</button>
+    <button id="installNowBtn" class="install-btn-yes" type="button">Instal</button>
+  </div>
+</div>
+
   <!-- Layar Autentikasi PIN Keluarga -->
   <section id="lockScreen" class="lock-screen hidden">
     <div class="lock-card">
@@ -1809,6 +1821,65 @@
     } else {
       showLockScreen();
     }
+    // Pop-up Instal Aplikasi (PWA)
+let deferredInstallPrompt = null;
+const INSTALL_DISMISS_KEY = 'ardiga_install_dismissed';
+
+function isAppInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+}
+
+function isInstallDismissed() {
+  try {
+    return sessionStorage.getItem(INSTALL_DISMISS_KEY) === '1';
+  } catch (e) {
+    return false;
+  }
+}
+
+function hideInstallBanner() {
+  const banner = el('installBanner');
+  if (banner) banner.classList.add('hidden');
+}
+
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (!isAppInstalled() && !isInstallDismissed()) {
+    const banner = el('installBanner');
+    if (banner) banner.classList.remove('hidden');
+  }
+});
+
+const installNowBtn = el('installNowBtn');
+if (installNowBtn) {
+  installNowBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    hideInstallBanner();
+    deferredInstallPrompt.prompt();
+    try {
+      await deferredInstallPrompt.userChoice;
+    } catch (e) {}
+    deferredInstallPrompt = null;
+  });
+}
+
+const installLaterBtn = el('installLaterBtn');
+if (installLaterBtn) {
+  installLaterBtn.addEventListener('click', () => {
+    hideInstallBanner();
+    try {
+      sessionStorage.setItem(INSTALL_DISMISS_KEY, '1');
+    } catch (e) {}
+  });
+}
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  hideInstallBanner();
+  showToast('ARDIGA berhasil diinstal');
+});
   </script>
 </body>
 </html>
