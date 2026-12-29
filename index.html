@@ -64,6 +64,128 @@
       min-height: 100vh;
     }
 
+    /* Layar Login PIN */
+    .lock-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--ivory);
+      border: 1px solid var(--ivory-border);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow-menu);
+      text-align: center;
+    }
+    .lock-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--lavender);
+      border: 1px solid var(--lavender-border);
+      color: var(--slate-btn);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 14px;
+    }
+    .lock-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 4px;
+    }
+    .lock-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+    .pin-field {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 13px 44px 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--ivory-border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-align: center;
+      outline: none;
+    }
+    .pin-input::placeholder {
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: #8A94A3;
+    }
+    .pin-input:focus { border-color: var(--slate-btn); }
+    .pin-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 6px 0 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .remember-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--slate-btn);
+      cursor: pointer;
+    }
+    .lock-submit {
+      width: 100%;
+      border: none;
+      background: var(--slate-btn);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(51, 65, 85, 0.2);
+      transition: transform 0.1s ease;
+    }
+    .lock-submit:active { transform: scale(0.985); }
+    .lock-submit:disabled { opacity: 0.65; cursor: default; }
+    .lock-error {
+      margin: 12px 0 0;
+      font-size: 12.5px;
+      color: var(--danger);
+      background: var(--danger-bg);
+      padding: 9px 12px;
+      border-radius: 10px;
+      line-height: 1.35;
+    }
+
     .app {
       max-width: 560px;
       margin: 0 auto;
@@ -93,7 +215,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -254,12 +376,15 @@
     .file-main {
       flex: 1;
       min-width: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 9px 0;
-      text-decoration: none;
       color: var(--text-main);
+      cursor: pointer;
       touch-action: manipulation;
     }
     .file-icon {
@@ -444,14 +569,14 @@
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       background: var(--ivory);
       border: 1px solid var(--ivory-border);
       border-radius: var(--radius-card);
       padding: 20px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
     }
-    .modal h3 { margin: 0 0 10px; font-size: 17px; color: var(--text-main); }
+    .modal h3 { margin: 0 0 10px; font-size: 17px; color: var(--text-main); word-break: break-word; }
     .modal p.modal-desc {
       margin: 0 0 14px;
       font-size: 13px;
@@ -476,41 +601,57 @@
       margin: 0 0 14px;
       line-height: 1.35;
     }
+    .preview-box {
+      background: var(--sand);
+      border: 1px solid var(--sand-border);
+      border-radius: 14px;
+      padding: 10px;
+      margin: 8px 0 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 55vh;
+      overflow: auto;
+    }
+    .preview-box img {
+      max-width: 100%;
+      max-height: 50vh;
+      border-radius: 8px;
+      display: block;
+    }
     .modal-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-top: 8px;
+    }
+    .btn-ghost, .btn-primary, .btn-danger {
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
     }
     .btn-ghost {
       border: 1px solid var(--ivory-border);
       background: transparent;
       color: var(--text-main);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .btn-primary {
       border: none;
       background: var(--slate-btn);
       color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
     }
     .btn-danger {
       border: none;
       background: var(--danger);
       color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
     }
 
     .status {
@@ -549,7 +690,7 @@
       font-size: 12.5px;
       font-weight: 600;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.25);
-      z-index: 60;
+      z-index: 65;
       max-width: calc(100% - 40px);
       text-align: center;
       display: none;
@@ -560,7 +701,37 @@
   </style>
 </head>
 <body>
-  <div class="app">
+  <!-- Layar Autentikasi PIN Keluarga -->
+  <section id="lockScreen" class="lock-screen hidden">
+    <div class="lock-card">
+      <div class="lock-badge" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <h1 class="lock-title">ARDIGA</h1>
+      <p class="lock-sub">Masukkan PIN keluarga untuk mengakses arsip digital.</p>
+      <form id="pinForm">
+        <div class="pin-field">
+          <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN Keluarga" />
+          <button id="togglePinBtn" class="pin-toggle" type="button" aria-label="Tampilkan PIN">
+            <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+        <label class="remember-row">
+          <input id="rememberChk" type="checkbox" checked />
+          <span>Ingat perangkat ini (30 hari)</span>
+        </label>
+        <button id="pinSubmitBtn" class="lock-submit" type="submit">Masuk</button>
+      </form>
+      <p id="lockError" class="lock-error hidden"></p>
+    </div>
+  </section>
+
+  <!-- Konten Aplikasi Utama -->
+  <div id="appMain" class="app hidden">
     <header id="homeHeader" class="home-header">
       <div class="header-top">
         <div>
@@ -572,6 +743,11 @@
           <button id="refreshHomeBtn" class="icon-btn" type="button" aria-label="Segarkan data" title="Segarkan data">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+            </svg>
+          </button>
+          <button id="logoutHomeBtn" class="icon-btn" type="button" aria-label="Kunci aplikasi" title="Kunci / Keluar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </button>
         </div>
@@ -613,7 +789,7 @@
 
   <!-- Floating Action Bar -->
   <div id="fabBackdrop" class="overlay-backdrop"></div>
-  <div class="fab-wrap">
+  <div id="fabWrap" class="fab-wrap hidden">
     <div id="fabMenu" class="fab-menu">
       <button id="menuNewFolder" type="button">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -635,7 +811,7 @@
     <button id="fabBtn" class="fab-btn" type="button">+ Folder Baru</button>
   </div>
 
-  <!-- Action Sheet untuk File (Buka / Ganti Nama / Hapus) -->
+  <!-- Action Sheet untuk File -->
   <div id="fileSheetBackdrop" class="overlay-backdrop dim"></div>
   <div id="fileSheet" class="file-sheet">
     <div class="sheet-head">
@@ -643,11 +819,20 @@
       <p id="sheetFileMeta" class="sheet-meta">0 KB</p>
     </div>
     <div class="sheet-actions">
-      <a id="sheetOpenFile" href="#" target="_blank" rel="noopener">
+      <button id="sheetPreviewFile" type="button">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="menu-label-wrap">
+          <span>Lihat / Unduh di Aplikasi</span>
+          <span class="menu-sub">Bisa diakses tanpa izin share Google Drive</span>
+        </span>
+      </button>
+      <a id="sheetOpenDrive" href="#" target="_blank" rel="noopener">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
         </svg>
-        <span>Buka File</span>
+        <span>Buka di Google Drive</span>
       </a>
       <button id="sheetRenameFile" type="button">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -661,6 +846,22 @@
         </svg>
         <span>Hapus File</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Modal Pratinjau / Unduh File via Aplikasi -->
+  <div id="previewModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="previewTitle">Pratinjau File</h3>
+      <p id="previewMeta" class="modal-desc"></p>
+      <div id="previewBox" class="preview-box hidden">
+        <img id="previewImg" alt="Pratinjau arsip" />
+      </div>
+      <div class="modal-actions">
+        <button id="closePreviewBtn" class="btn-ghost" type="button">Tutup</button>
+        <a id="blobOpenBtn" class="btn-ghost" href="#" target="_blank" rel="noopener">Buka</a>
+        <a id="blobDownloadBtn" class="btn-primary" href="#" download>Unduh</a>
+      </div>
     </div>
   </div>
 
@@ -681,7 +882,7 @@
     <div class="modal">
       <h3>Ganti Nama File</h3>
       <input id="renameInput" type="text" placeholder="Nama file baru" />
-      <p class="modal-hint">Pertahankan ekstensi file (mis. .pdf, .jpg) agar tetap mudah dibuka.</p>
+      <p class="modal-hint">Pertahankan ekstensi file agar tetap mudah dibuka.</p>
       <div class="modal-actions">
         <button id="cancelRename" class="btn-ghost" type="button">Batal</button>
         <button id="saveRename" class="btn-primary" type="button">Simpan</button>
@@ -701,15 +902,29 @@
     </div>
   </div>
 
+  <!-- Modal Konfirmasi Kunci / Keluar -->
+  <div id="logoutModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Kunci Aplikasi?</h3>
+      <p class="modal-desc">Sesi perangkat ini akan dihapus beserta cache lokal, sehingga PIN keluarga harus dimasukkan kembali saat membuka ARDIGA.</p>
+      <div class="modal-actions">
+        <button id="cancelLogout" class="btn-ghost" type="button">Batal</button>
+        <button id="confirmLogout" class="btn-primary" type="button">Kunci</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast"></div>
 
   <script>
-    // Ganti dengan URL Web App Google Apps Script kamu
+    // Ganti dengan URL Web App Google Apps Script Anda
     const API_URL = 'https://script.google.com/macros/s/AKfycbzamk4upjy18-znAJjUKe8oJEQs0JtI2CrOzYj4UjxMmboxLmM4JNcboGzXYGyhSFM/exec';
 
     const MAX_FILE_SIZE_MB = 5;
     const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
-    const CACHE_PREFIX = 'ardiga_cache_v2_';
+    const CACHE_PREFIX = 'ardiga_cache_v3_';
+    const AUTH_KEY = 'ardiga_session_v1';
+    const DEVICE_KEY = 'ardiga_device_id';
     const TONES = ['tone-sage', 'tone-sky', 'tone-peach', 'tone-lavender', 'tone-sand'];
 
     const ICONS = {
@@ -724,7 +939,7 @@
     };
 
     const memCache = new Map();
-    let navStack = []; // [{ id, name, tone }]
+    let navStack = [];
     let currentData = null;
     let activeFolderId = '';
     let activeRequestSeq = 0;
@@ -732,9 +947,88 @@
     let isSearchView = false;
     let searchTimer = null;
     let toastTimer = null;
+    let currentBlobUrl = null;
 
     const el = id => document.getElementById(id);
 
+    // === UTILITAS AUTENTIKASI & DEVICE ID ===
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(36).slice(2));
+        localStorage.setItem(DEVICE_KEY, id);
+      }
+      return id;
+    }
+
+    function getSessionToken() {
+      return sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY) || '';
+    }
+
+    function saveSessionToken(token, remember) {
+      sessionStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(AUTH_KEY);
+      if (remember) {
+        localStorage.setItem(AUTH_KEY, token);
+      } else {
+        sessionStorage.setItem(AUTH_KEY, token);
+      }
+    }
+
+    function clearCacheStorage() {
+      memCache.clear();
+      try {
+        Object.keys(localStorage).forEach(k => {
+          if (k.startsWith('ardiga_cache_')) localStorage.removeItem(k);
+        });
+      } catch (e) {}
+    }
+
+    function clearSessionAndCache() {
+      sessionStorage.removeItem(AUTH_KEY);
+      localStorage.removeItem(AUTH_KEY);
+      clearCacheStorage();
+      navStack = [];
+      currentData = null;
+      activeFolderId = '';
+      activeSheetFile = null;
+      isSearchView = false;
+      el('searchInput').value = '';
+    }
+
+    function closeAllOverlays() {
+      toggleFabMenu(false);
+      closeFileSheet();
+      closePreviewModal();
+      el('folderModal').classList.remove('open');
+      el('renameModal').classList.remove('open');
+      el('deleteModal').classList.remove('open');
+      el('logoutModal').classList.remove('open');
+    }
+
+    function showLockScreen(errorMsg = '') {
+      closeAllOverlays();
+      el('appMain').classList.add('hidden');
+      el('fabWrap').classList.add('hidden');
+      el('lockScreen').classList.remove('hidden');
+      el('pinInput').value = '';
+      if (errorMsg) {
+        el('lockError').textContent = errorMsg;
+        el('lockError').classList.remove('hidden');
+      } else {
+        el('lockError').classList.add('hidden');
+        el('lockError').textContent = '';
+      }
+      setTimeout(() => el('pinInput').focus(), 80);
+    }
+
+    function showAppShell() {
+      el('lockScreen').classList.add('hidden');
+      el('appMain').classList.remove('hidden');
+      el('fabWrap').classList.remove('hidden');
+    }
+
+    // === CACHE LOKAL ===
     function cacheKey(folderId) {
       return CACHE_PREFIX + (folderId || '__ROOT__');
     }
@@ -758,9 +1052,7 @@
       memCache.set(k, data);
       try {
         localStorage.setItem(k, JSON.stringify(data));
-      } catch (e) {
-        // Quota localStorage penuh — abaikan dengan aman
-      }
+      } catch (e) {}
     }
 
     function adjustCachedFileCounts(delta) {
@@ -816,7 +1108,7 @@
       t.textContent = msg;
       t.classList.add('open');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('open'), 2600);
+      toastTimer = setTimeout(() => t.classList.remove('open'), 2800);
     }
 
     function showNotice(msg) {
@@ -852,26 +1144,108 @@
       activeSheetFile = fileObj;
       el('sheetFileName').textContent = fileObj.name;
       el('sheetFileMeta').textContent = formatSize(fileObj.size) || 'Dokumen Drive';
-      el('sheetOpenFile').href = fileObj.url || '#';
+      el('sheetOpenDrive').href = fileObj.url || '#';
       el('fileSheet').classList.add('open');
       el('fileSheetBackdrop').classList.add('open');
     }
 
-    async function apiGet(params) {
-      const qs = new URLSearchParams(params).toString();
-      const res = await fetch(`${API_URL}?${qs}`);
-      return res.json();
+    function closePreviewModal() {
+      el('previewModal').classList.remove('open');
+      el('previewImg').removeAttribute('src');
+      el('previewBox').classList.add('hidden');
+      if (currentBlobUrl) {
+        URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = null;
+      }
     }
 
-    async function apiPost(payload) {
+    // === API CLIENT (Semua lewat POST agar token tidak ada di URL) ===
+    async function apiPost(payload, skipAuthCheck = false) {
+      const body = skipAuthCheck
+        ? payload
+        : { ...payload, token: getSessionToken() };
+
       const res = await fetch(API_URL, {
         method: 'POST',
-        body: JSON.stringify(payload)
+        body: JSON.stringify(body)
       });
-      return res.json();
+      const data = await res.json();
+
+      if (!skipAuthCheck && data && data.code === 'UNAUTHORIZED') {
+        clearSessionAndCache();
+        showLockScreen(data.error || 'Sesi berakhir. Silakan masukkan PIN keluarga.');
+        const err = new Error(data.error || 'UNAUTHORIZED');
+        err.isAuth = true;
+        throw err;
+      }
+      return data;
     }
 
-    // Stale-While-Revalidate: tampilkan cache instan, lalu sinkron di latar belakang
+    // === LOGIN & LOGOUT ===
+    el('togglePinBtn').addEventListener('click', () => {
+      const input = el('pinInput');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      input.focus();
+    });
+
+    el('pinForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const pin = el('pinInput').value.trim();
+      const remember = el('rememberChk').checked;
+      if (!pin) return;
+
+      el('pinSubmitBtn').disabled = true;
+      el('pinSubmitBtn').textContent = 'Memeriksa...';
+      el('lockError').classList.add('hidden');
+
+      try {
+        const res = await apiPost({
+          action: 'login',
+          pin,
+          remember,
+          deviceId: getDeviceId()
+        }, true);
+
+        if (!res.ok) {
+          el('lockError').textContent = res.error || 'PIN tidak valid.';
+          el('lockError').classList.remove('hidden');
+          el('pinInput').select();
+          return;
+        }
+
+        saveSessionToken(res.token, remember);
+        showAppShell();
+        history.replaceState({ isArdiga: true, navStack: [] }, '');
+        loadFolder('');
+      } catch (err) {
+        el('lockError').textContent = 'Koneksi gagal: ' + err.message;
+        el('lockError').classList.remove('hidden');
+      } finally {
+        el('pinSubmitBtn').disabled = false;
+        el('pinSubmitBtn').textContent = 'Masuk';
+      }
+    });
+
+    el('logoutHomeBtn').addEventListener('click', () => {
+      el('logoutModal').classList.add('open');
+    });
+    el('cancelLogout').addEventListener('click', () => {
+      el('logoutModal').classList.remove('open');
+    });
+    el('logoutModal').addEventListener('click', e => {
+      if (e.target === el('logoutModal')) el('logoutModal').classList.remove('open');
+    });
+    el('confirmLogout').addEventListener('click', async () => {
+      const token = getSessionToken();
+      el('logoutModal').classList.remove('open');
+      if (token) {
+        apiPost({ action: 'logout', token }, true).catch(() => {});
+      }
+      clearSessionAndCache();
+      showLockScreen();
+    });
+
+    // === MUAT FOLDER (Stale-While-Revalidate) ===
     async function loadFolder(folderId = '', opts = {}) {
       toggleFabMenu(false);
       closeFileSheet();
@@ -893,10 +1267,11 @@
       }
 
       try {
-        const params = { action: 'list', folderId };
-        if (opts.forceRefresh) params.force = '1';
-
-        const data = await apiGet(params);
+        const data = await apiPost({
+          action: 'list',
+          folderId,
+          force: Boolean(opts.forceRefresh)
+        });
         if (!data.ok) {
           if (reqSeq === activeRequestSeq) {
             if (!cached) {
@@ -919,6 +1294,7 @@
           if (opts.forceRefresh) showToast('Data diperbarui');
         }
       } catch (err) {
+        if (err && err.isAuth) return;
         if (reqSeq === activeRequestSeq) {
           if (!cached) {
             el('content').innerHTML = `<div class="status">Koneksi gagal: ${escapeHtml(err.message)}</div>`;
@@ -983,13 +1359,13 @@
           const isImg = String(fi.mimeType || '').includes('image');
           html += `
             <div class="file-row">
-              <a class="file-main" href="${escapeAttr(fi.url)}" target="_blank" rel="noopener">
+              <button class="file-main" type="button" data-open-id="${escapeAttr(fi.id)}">
                 <span class="file-icon">${isImg ? ICONS.imageOutline : ICONS.fileOutline}</span>
                 <span class="file-info">
                   <span class="file-name">${escapeHtml(fi.name)}</span>
                   <span class="file-size">${formatSize(fi.size)}</span>
                 </span>
-              </a>
+              </button>
               <button class="icon-btn file-more-btn" type="button" data-file-id="${escapeAttr(fi.id)}" aria-label="Opsi file">
                 ${ICONS.moreDots}
               </button>
@@ -1015,12 +1391,18 @@
         });
       });
 
+      el('content').querySelectorAll('[data-open-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const fileObj = (currentData?.files || []).find(item => item.id === btn.dataset.openId);
+          if (fileObj) openFileSheet(fileObj);
+        });
+      });
+
       el('content').querySelectorAll('.file-more-btn').forEach(btn => {
         btn.addEventListener('click', e => {
           e.preventDefault();
           e.stopPropagation();
-          const fid = btn.dataset.fileId;
-          const fileObj = (currentData?.files || []).find(item => item.id === fid);
+          const fileObj = (currentData?.files || []).find(item => item.id === btn.dataset.fileId);
           if (fileObj) openFileSheet(fileObj);
         });
       });
@@ -1046,12 +1428,8 @@
     });
 
     window.addEventListener('popstate', e => {
-      toggleFabMenu(false);
-      closeFileSheet();
-      el('folderModal').classList.remove('open');
-      el('renameModal').classList.remove('open');
-      el('deleteModal').classList.remove('open');
-
+      if (!getSessionToken()) return;
+      closeAllOverlays();
       navStack = e.state?.navStack ? [...e.state.navStack] : [];
       const prev = navStack[navStack.length - 1];
       loadFolder(prev ? prev.id : '');
@@ -1067,7 +1445,58 @@
 
     el('fabBackdrop').addEventListener('click', () => toggleFabMenu(false));
     el('fileSheetBackdrop').addEventListener('click', closeFileSheet);
-    el('sheetOpenFile').addEventListener('click', () => setTimeout(closeFileSheet, 150));
+    el('sheetOpenDrive').addEventListener('click', () => setTimeout(closeFileSheet, 150));
+
+    // === LIHAT / UNDUH FILE LEWAT APLIKASI (Tanpa Share Drive) ===
+    el('sheetPreviewFile').addEventListener('click', async () => {
+      const target = activeSheetFile;
+      if (!target) return;
+      closeFileSheet();
+      showToast('Menyiapkan file...');
+
+      try {
+        const res = await apiPost({ action: 'getFile', fileId: target.id });
+        if (!res.ok) {
+          showNotice(res.error || 'Gagal memuat file.');
+          return;
+        }
+
+        const f = res.file;
+        const binStr = atob(f.dataBase64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) {
+          bytes[i] = binStr.charCodeAt(i);
+        }
+        const blob = new Blob([bytes], { type: f.mimeType || 'application/octet-stream' });
+
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        currentBlobUrl = URL.createObjectURL(blob);
+
+        el('previewTitle').textContent = f.name;
+        el('previewMeta').textContent = formatSize(f.size) || f.mimeType;
+        el('blobOpenBtn').href = currentBlobUrl;
+        el('blobDownloadBtn').href = currentBlobUrl;
+        el('blobDownloadBtn').setAttribute('download', f.name);
+
+        if (String(f.mimeType || '').startsWith('image/')) {
+          el('previewImg').src = currentBlobUrl;
+          el('previewBox').classList.remove('hidden');
+        } else {
+          el('previewImg').removeAttribute('src');
+          el('previewBox').classList.add('hidden');
+        }
+
+        el('previewModal').classList.add('open');
+      } catch (err) {
+        if (err && err.isAuth) return;
+        showNotice('Gagal mengunduh file: ' + err.message);
+      }
+    });
+
+    el('closePreviewBtn').addEventListener('click', closePreviewModal);
+    el('previewModal').addEventListener('click', e => {
+      if (e.target === el('previewModal')) closePreviewModal();
+    });
 
     el('fabBtn').addEventListener('click', () => {
       if (currentData && currentData.isRoot && !isSearchView) {
@@ -1128,6 +1557,7 @@
         }
         el('folderModal').classList.remove('open');
       } catch (err) {
+        if (err && err.isAuth) return;
         showNotice('Gagal menyimpan folder: ' + err.message);
       } finally {
         el('saveFolder').disabled = false;
@@ -1135,7 +1565,7 @@
       }
     });
 
-    // === RENAME FILE (Optimistic UI) ===
+    // === RENAME FILE ===
     el('sheetRenameFile').addEventListener('click', () => {
       if (!activeSheetFile) return;
       closeFileSheet();
@@ -1164,7 +1594,6 @@
       const folderSnapshot = activeFolderId;
       const oldName = target.name;
 
-      // Update UI langsung
       target.name = newName;
       if (currentData?.files) {
         currentData.files.sort((a, b) => a.name.localeCompare(b.name));
@@ -1177,7 +1606,7 @@
         const res = await apiPost({ action: 'renameFile', fileId: target.id, newName });
         if (!res.ok) throw new Error(res.error || 'Gagal mengganti nama');
       } catch (err) {
-        // Rollback jika server gagal
+        if (err && err.isAuth) return;
         target.name = oldName;
         if (currentData?.files) {
           currentData.files.sort((a, b) => a.name.localeCompare(b.name));
@@ -1188,7 +1617,7 @@
       }
     });
 
-    // === HAPUS FILE (Optimistic UI, ke Sampah Google Drive) ===
+    // === HAPUS FILE ===
     el('sheetDeleteFile').addEventListener('click', () => {
       if (!activeSheetFile) return;
       closeFileSheet();
@@ -1223,6 +1652,7 @@
         const res = await apiPost({ action: 'deleteFile', fileId: target.id });
         if (!res.ok) throw new Error(res.error || 'Gagal menghapus file');
       } catch (err) {
+        if (err && err.isAuth) return;
         if (currentData) {
           currentData.files = prevFiles;
           if (!isSearchView) {
@@ -1235,7 +1665,7 @@
       }
     });
 
-    // === UPLOAD FILE (Tanpa mengosongkan daftar) ===
+    // === UPLOAD FILE ===
     async function handleUploadFiles(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
@@ -1294,6 +1724,10 @@
             }
           }
         } catch (err) {
+          if (err && err.isAuth) {
+            banner.classList.add('hidden');
+            return;
+          }
           errors.push(`${file.name}: ${err.message}`);
         }
       }
@@ -1333,13 +1767,14 @@
       searchTimer = setTimeout(async () => {
         setSyncing(true);
         try {
-          const res = await apiGet({ action: 'search', q });
+          const res = await apiPost({ action: 'search', q });
           if (res.ok && reqSeq === activeRequestSeq) {
             isSearchView = true;
             currentData = { isRoot: true, folders: res.folders, files: res.files };
             renderView(currentData, true);
           }
         } catch (err) {
+          if (err && err.isAuth) return;
           if (reqSeq === activeRequestSeq) showNotice('Pencarian gagal: ' + err.message);
         } finally {
           if (reqSeq === activeRequestSeq) setSyncing(false);
@@ -1349,24 +1784,29 @@
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, m => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        '&':'&','<':'<','>':'>','"':'"',"'":'''
       }[m]));
     }
     function escapeAttr(s) {
       return String(s).replace(/[&<>"']/g, m => ({
-        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+        '&':'&','<':'<','>':'>','"':'"',"'":'''
       }[m]));
     }
 
-    // Registrasi Service Worker PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    history.replaceState({ isArdiga: true, navStack: [] }, '');
-    loadFolder('');
+    // Inisialisasi status autentikasi
+    if (getSessionToken()) {
+      showAppShell();
+      history.replaceState({ isArdiga: true, navStack: [] }, '');
+      loadFolder('');
+    } else {
+      showLockScreen();
+    }
   </script>
 </body>
 </html>
