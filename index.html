@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ARDIGA - Arsip Digital Keluarga</title>
+  <style>
+    :root {
+      --bg-sage: #D4E2DA;
+      --cream: #F4EFE6;
+      --cream-border: #DDD4C6;
+      --sand: #F2E7D5;
+      --sand-icon: #E2CFAF;
+      --butter: #F5ECD7;
+      --butter-icon: #E5D4B3;
+      --rose: #F0D6DA;
+      --rose-icon: #DFB8BE;
+      --peach: #F2D4BE;
+      --peach-icon: #E2B696;
+      --mauve: #E7DFEC;
+      --mauve-icon: #D2C4DC;
+      --charcoal: #22332D;
+      --text-main: #1E2B26;
+      --text-muted: #52635D;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-soft: 0 4px 14px rgba(30, 43, 38, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-sage);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 20px 18px 110px;
+      min-height: 100vh;
+    }
+
+    header.home-header { margin-bottom: 16px; }
+    .brand {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 2px 0 14px;
+    }
+
+    .folder-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .back-btn {
+      border: none;
+      background: var(--cream);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+    }
+    .folder-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 16px;
+    }
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--cream-border);
+      background: var(--cream);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 12px 18px 12px 42px;
+      font-size: 14px;
+      outline: none;
+      box-shadow: var(--shadow-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      opacity: 0.65;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(30, 43, 38, 0.05);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .card:active { transform: scale(0.98); }
+
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Palet kartu non-hijau & non-biru */
+    .tone-sand { background: var(--sand); }
+    .tone-sand .icon-box { background: var(--sand-icon); }
+
+    .tone-butter { background: var(--butter); }
+    .tone-butter .icon-box { background: var(--butter-icon); }
+
+    .tone-rose { background: var(--rose); }
+    .tone-rose .icon-box { background: var(--rose-icon); }
+
+    .tone-peach { background: var(--peach); }
+    .tone-peach .icon-box { background: var(--peach-icon); }
+
+    .tone-mauve { background: var(--mauve); }
+    .tone-mauve .icon-box { background: var(--mauve-icon); }
+
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .file-row {
+      background: var(--cream);
+      border: 1px solid var(--cream-border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      box-shadow: var(--shadow-soft);
+    }
+    .file-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .file-name {
+      font-size: 14px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .file-size {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Bottom Floating Action Bar */
+    .fab-wrap {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      width: calc(100% - 36px);
+      max-width: 524px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .fab-menu {
+      background: var(--cream);
+      border: 1px solid var(--cream-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 10px 28px rgba(30, 43, 38, 0.14);
+      overflow: hidden;
+      display: none;
+    }
+    .fab-menu.open { display: block; }
+    .fab-menu button {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .fab-menu button + button {
+      border-top: 1px solid var(--cream-border);
+    }
+
+    .fab-btn {
+      border: none;
+      background: var(--charcoal);
+      color: #F5EFE6;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(34, 51, 45, 0.25);
+    }
+
+    /* Modal New Folder */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 43, 38, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--cream);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: 0 16px 36px rgba(30, 43, 38, 0.2);
+    }
+    .modal h3 { margin: 0 0 12px; font-size: 17px; }
+    .modal input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--cream-border);
+      background: #FFFDF9;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn-ghost {
+      border: 1px solid var(--cream-border);
+      background: transparent;
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      border: none;
+      background: var(--charcoal);
+      color: #F5EFE6;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 26px 0;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header id="homeHeader" class="home-header">
+      <h1 class="brand">ARDIGA</h1>
+      <p class="subtitle">Arsip Digital Keluarga</p>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" class="search-input" type="search" placeholder="Cari arsip..." />
+      </div>
+    </header>
+
+    <header id="folderHeader" class="folder-header hidden">
+      <button class="back-btn" id="backBtn" aria-label="Kembali">←</button>
+      <h2 class="folder-title" id="folderTitle">Folder</h2>
+    </header>
+
+    <div id="content"></div>
+  </div>
+
+  <!-- Input tersembunyi untuk File Upload & Folder Upload -->
+  <input type="file" id="fileInput" multiple hidden />
+  <input type="file" id="folderInput" webkitdirectory directory multiple hidden />
+
+  <div class="fab-wrap">
+    <div id="fabMenu" class="fab-menu">
+      <button id="menuNewFolder"><span>📁</span> New Folder</button>
+      <button id="menuFileUpload"><span>📄</span> File Upload</button>
+      <button id="menuFolderUpload"><span>🗂️</span> Folder Upload</button>
+    </div>
+    <button id="fabBtn" class="fab-btn">+ Folder Baru</button>
+  </div>
+
+  <div id="folderModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle">Folder Arsip Baru</h3>
+      <input id="folderNameInput" type="text" placeholder="Contoh: Arsip Kesehatan" />
+      <div class="modal-actions">
+        <button id="cancelModal" class="btn-ghost">Batal</button>
+        <button id="saveFolder" class="btn-primary">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ganti dengan URL Web App Google Apps Script kamu
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzamk4upjy18-znAJjUKe8oJEQs0JtI2CrOzYj4UjxMmboxLmM4JNcboGzXYGyhSFM/exec';
+
+    const TONES = ['tone-rose', 'tone-peach', 'tone-mauve'];
+    const FOLDER_ICONS = {
+      'arsip kependudukan': '🪪',
+      'arsip pendidikan': '🎓',
+      'arsip pekerjaan': '💼'
+    };
+
+    let navStack = []; // [{ id, name, tone }]
+    let currentData = null;
+    let searchTimer = null;
+
+    const el = id => document.getElementById(id);
+
+    function getToneForFolder(name, idx) {
+      const low = (name || '').toLowerCase();
+      if (low.includes('kependudukan')) return 'tone-rose';
+      if (low.includes('pendidikan')) return 'tone-peach';
+      if (low.includes('pekerjaan')) return 'tone-mauve';
+      return TONES[idx % TONES.length];
+    }
+
+    function getIconForFolder(name) {
+      const key = (name || '').toLowerCase();
+      return FOLDER_ICONS[key] || '📁';
+    }
+
+    function formatSize(bytes) {
+      if (!bytes) return '';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(0) + ' KB';
+      return (bytes / 1048576).toFixed(1) + ' MB';
+    }
+
+    async function apiGet(params) {
+      const qs = new URLSearchParams(params).toString();
+      const res = await fetch(`${API_URL}?${qs}`);
+      return res.json();
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function loadFolder(folderId = '') {
+      el('fabMenu').classList.remove('open');
+      el('content').innerHTML = '<div class="status">Memuat arsip...</div>';
+
+      const data = await apiGet({ action: 'list', folderId });
+      if (!data.ok) {
+        el('content').innerHTML = `<div class="status">Gagal memuat: ${data.error}</div>`;
+        return;
+      }
+      currentData = data;
+      renderView(data);
+    }
+
+    function renderView(data) {
+      const isRoot = data.isRoot;
+      el('homeHeader').classList.toggle('hidden', !isRoot);
+      el('folderHeader').classList.toggle('hidden', isRoot);
+      el('fabBtn').textContent = isRoot ? '+ Folder Baru' : '+ Tambah';
+
+      if (!isRoot) {
+        el('folderTitle').textContent = data.currentFolder.name;
+      }
+
+      const activeTone = isRoot
+        ? null
+        : (navStack[navStack.length - 1]?.tone || 'tone-rose');
+
+      let html = '<div class="bento-grid">';
+
+      if (isRoot && data.summary) {
+        html += `
+          <div class="card tone-sand" style="cursor:default">
+            <div class="icon-box">📂</div>
+            <p class="card-title">Total Kategori</p>
+            <p class="card-meta">${data.summary.totalCategories} Kategori</p>
+          </div>
+          <div class="card tone-butter" style="cursor:default">
+            <div class="icon-box">📄</div>
+            <p class="card-title">Total Dokumen</p>
+            <p class="card-meta">${data.summary.totalDocuments} File</p>
+          </div>
+        `;
+      }
+
+      data.folders.forEach((f, idx) => {
+        const tone = isRoot ? getToneForFolder(f.name, idx) : activeTone;
+        const icon = isRoot ? getIconForFolder(f.name) : '📁';
+        html += `
+          <div class="card ${tone}" onclick="openFolder('${f.id}', '${escapeAttr(f.name)}', '${tone}')">
+            <div class="icon-box">${icon}</div>
+            <p class="card-title">${escapeHtml(f.name)}</p>
+            <p class="card-meta">${f.itemCount} Item</p>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+
+      if (data.files && data.files.length) {
+        html += '<div class="file-list">';
+        data.files.forEach(fi => {
+          html += `
+            <a class="file-row" href="${fi.url}" target="_blank" rel="noopener">
+              <span class="file-icon">${fi.mimeType?.includes('image') ? '🖼️' : '📄'}</span>
+              <span class="file-name">${escapeHtml(fi.name)}</span>
+              <span class="file-size">${formatSize(fi.size)}</span>
+            </a>
+          `;
+        });
+        html += '</div>';
+      } else if (!isRoot && !data.folders.length) {
+        html += '<div class="status">Folder ini masih kosong. Tekan <b>+ Tambah</b> untuk mulai mengunggah.</div>';
+      }
+
+      el('content').innerHTML = html;
+    }
+
+    function openFolder(id, name, tone) {
+      navStack.push({ id, name, tone });
+      loadFolder(id);
+    }
+
+    el('backBtn').addEventListener('click', () => {
+      navStack.pop();
+      const prev = navStack[navStack.length - 1];
+      loadFolder(prev ? prev.id : '');
+    });
+
+    // Tombol + luar vs + dalam
+    el('fabBtn').addEventListener('click', () => {
+      if (currentData && currentData.isRoot) {
+        openNewFolderModal('Folder Arsip Baru');
+      } else {
+        el('fabMenu').classList.toggle('open');
+      }
+    });
+
+    el('menuNewFolder').addEventListener('click', () => {
+      el('fabMenu').classList.remove('open');
+      openNewFolderModal('Sub-Folder Baru');
+    });
+    el('menuFileUpload').addEventListener('click', () => {
+      el('fabMenu').classList.remove('open');
+      el('fileInput').click();
+    });
+    el('menuFolderUpload').addEventListener('click', () => {
+      el('fabMenu').classList.remove('open');
+      el('folderInput').click();
+    });
+
+    function openNewFolderModal(title) {
+      el('modalTitle').textContent = title;
+      el('folderNameInput').value = '';
+      el('folderModal').classList.add('open');
+      setTimeout(() => el('folderNameInput').focus(), 50);
+    }
+    el('cancelModal').addEventListener('click', () => el('folderModal').classList.remove('open'));
+
+    el('saveFolder').addEventListener('click', async () => {
+      const name = el('folderNameInput').value.trim();
+      if (!name) return;
+      el('saveFolder').disabled = true;
+      el('saveFolder').textContent = 'Menyimpan...';
+      try {
+        const parentId = currentData?.currentFolder?.id || '';
+        const res = await apiPost({ action: 'createFolder', parentId, name });
+        if (!res.ok) alert(res.error || 'Gagal membuat folder');
+        el('folderModal').classList.remove('open');
+        await loadFolder(currentData?.isRoot ? '' : parentId);
+      } finally {
+        el('saveFolder').disabled = false;
+        el('saveFolder').textContent = 'Simpan';
+      }
+    });
+
+    async function handleUploadFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (!files.length) return;
+      const parentId = currentData?.currentFolder?.id || '';
+      el('content').innerHTML = `<div class="status">Mengunggah ${files.length} file...</div>`;
+
+      for (const file of files) {
+        const base64 = await fileToBase64(file);
+        await apiPost({
+          action: 'uploadFile',
+          parentId,
+          fileName: file.name,
+          mimeType: file.type,
+          relativePath: file.webkitRelativePath || '',
+          dataBase64: base64
+        });
+      }
+      el('fileInput').value = '';
+      el('folderInput').value = '';
+      await loadFolder(currentData?.isRoot ? '' : parentId);
+    }
+
+    el('fileInput').addEventListener('change', e => handleUploadFiles(e.target.files));
+    el('folderInput').addEventListener('change', e => handleUploadFiles(e.target.files));
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result).split(',')[1]);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    el('searchInput').addEventListener('input', e => {
+      clearTimeout(searchTimer);
+      const q = e.target.value.trim();
+      if (!q) { loadFolder(''); return; }
+      searchTimer = setTimeout(async () => {
+        const res = await apiGet({ action: 'search', q });
+        if (res.ok) renderView({ isRoot: true, folders: res.folders, files: res.files });
+      }, 350);
+    });
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/'/g, "\\'");
+    }
+
+    loadFolder('');
+  </script>
+</body>
+</html>
