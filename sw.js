@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ardiga-shell-v4';
+const CACHE_NAME = 'ardiga-shell-v5';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 const OPTIONAL_ASSETS = ['./icon-192.png', './icon-512.png'];
 
