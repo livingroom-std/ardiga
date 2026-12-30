@@ -64,7 +64,7 @@
       min-height: 100vh;
     }
 
-    /* Banner Pop-up Instal Aplikasi (melayang & ramping) */
+    /* Banner Pop-up Instal Aplikasi */
     .install-banner {
       position: fixed;
       top: 14px;
@@ -370,7 +370,7 @@
       pointer-events: none;
     }
 
-    /* Baris Ringkasan Statistik (bukan kotak agar terpisah dari folder) */
+    /* Baris Ringkasan Statistik */
     .summary-strip {
       display: flex;
       align-items: center;
@@ -714,6 +714,172 @@
       margin: 0 0 14px;
       line-height: 1.35;
     }
+
+    /* Modal Share To ARDIGA */
+    .modal.modal-share {
+      max-width: 440px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 18px 16px;
+    }
+    .share-body {
+      overflow-y: auto;
+      flex: 1;
+      padding-right: 2px;
+    }
+    .share-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 0 8px;
+    }
+    .share-file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .share-file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-radius: 12px;
+      padding: 8px 8px 8px 10px;
+    }
+    .share-file-item.is-invalid {
+      background: var(--danger-bg);
+      border-color: #F5C2C7;
+    }
+    .share-thumb {
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: var(--sand);
+      display: grid;
+      place-items: center;
+      color: var(--icon-stroke);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .share-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .share-file-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .modal input.share-name-input {
+      padding: 6px 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin-bottom: 3px;
+    }
+    .share-file-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin: 0;
+      padding-left: 2px;
+    }
+    .share-file-err {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--danger);
+      margin: 2px 0 0;
+      padding-left: 2px;
+    }
+    .share-remove-btn {
+      width: 30px;
+      height: 30px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .share-folder-box {
+      background: var(--sand);
+      border: 1px solid var(--sand-border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .share-folder-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 10px;
+      background: var(--lavender);
+      border-bottom: 1px solid var(--lavender-border);
+    }
+    .share-folder-head .icon-btn {
+      width: 28px;
+      height: 28px;
+    }
+    .share-folder-current {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .share-folder-list {
+      max-height: 170px;
+      overflow-y: auto;
+      background: #FFFFFF;
+    }
+    .share-folder-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .share-folder-item + .share-folder-item {
+      border-top: 1px solid var(--ivory-border);
+    }
+    .share-folder-item:active {
+      background: var(--sand);
+    }
+    .share-folder-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .share-folder-empty {
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .share-progress {
+      background: var(--sky);
+      border: 1px solid var(--sky-border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+
     .preview-box {
       background: var(--sand);
       border: 1px solid var(--sand-border);
@@ -737,7 +903,7 @@
       justify-content: flex-end;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
     .btn-ghost, .btn-primary, .btn-danger {
       padding: 10px 16px;
@@ -760,6 +926,10 @@
       border: none;
       background: var(--slate-btn);
       color: #FFFFFF;
+    }
+    .btn-primary:disabled, .btn-ghost:disabled {
+      opacity: 0.55;
+      cursor: default;
     }
     .btn-danger {
       border: none;
@@ -872,7 +1042,7 @@
         </svg>
       </div>
       <h1 class="lock-title">ARDIGA</h1>
-      <p class="lock-sub">Masukkan PIN keluarga untuk mengakses arsip digital.</p>
+      <p id="lockSub" class="lock-sub">Masukkan PIN keluarga untuk mengakses arsip digital.</p>
       <form id="pinForm">
         <div class="pin-field">
           <input id="pinInput" class="pin-input" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN Keluarga" />
@@ -1011,6 +1181,36 @@
     </div>
   </div>
 
+  <!-- Modal Share To ARDIGA -->
+  <div id="shareModal" class="modal-backdrop">
+    <div class="modal modal-share">
+      <h3>Simpan ke ARDIGA</h3>
+      <p id="shareCountText" class="modal-desc" style="margin-bottom:12px;">File diterima dari menu berbagi.</p>
+      <div class="share-body">
+        <p class="share-section-title">File (ubah nama jika perlu)</p>
+        <div id="shareFileList" class="share-file-list"></div>
+
+        <p class="share-section-title">Pilih Folder Tujuan</p>
+        <div class="share-folder-box">
+          <div class="share-folder-head">
+            <button id="shareFolderBackBtn" class="icon-btn hidden" type="button" aria-label="Folder sebelumnya">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>
+              </svg>
+            </button>
+            <span id="shareCurrentFolder" class="share-folder-current">ARDIGA</span>
+          </div>
+          <div id="shareFolderList" class="share-folder-list"></div>
+        </div>
+        <div id="shareUploadStatus" class="share-progress hidden"></div>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelShareBtn" class="btn-ghost" type="button">Batal</button>
+        <button id="confirmShareBtn" class="btn-primary" type="button">Unggah</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Pratinjau / Unduh File via Aplikasi -->
   <div id="previewModal" class="modal-backdrop">
     <div class="modal">
@@ -1087,6 +1287,8 @@
     const AUTH_KEY = 'ardiga_session_v1';
     const DEVICE_KEY = 'ardiga_device_id';
     const INSTALL_DISMISS_KEY = 'ardiga_install_dismissed';
+    const SHARE_DB_NAME = 'ardiga_share_db';
+    const SHARE_STORE = 'pending_files';
     const TONES = ['tone-sage', 'tone-sky', 'tone-peach', 'tone-lavender', 'tone-sand'];
 
     const ICONS = {
@@ -1097,7 +1299,9 @@
       briefcase: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M2 13h20"/></svg>`,
       fileOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
       imageOutline: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></svg>`,
-      moreDots: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>`
+      moreDots: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>`,
+      chevronRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+      closeX: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`
     };
 
     const memCache = new Map();
@@ -1111,6 +1315,12 @@
     let toastTimer = null;
     let currentBlobUrl = null;
     let deferredInstallPrompt = null;
+
+    // State khusus fitur Share To
+    let pendingSharedFiles = [];
+    let shareTargetStack = [];
+    let shareFolderSeq = 0;
+    let isShareUploading = false;
 
     const el = id => document.getElementById(id);
 
@@ -1175,6 +1385,7 @@
       toggleFabMenu(false);
       closeFileSheet();
       closePreviewModal();
+      closeShareModal(false);
       el('folderModal').classList.remove('open');
       el('renameModal').classList.remove('open');
       el('deleteModal').classList.remove('open');
@@ -1187,6 +1398,9 @@
       el('fabWrap').classList.add('hidden');
       el('lockScreen').classList.remove('hidden');
       el('pinInput').value = '';
+      el('lockSub').textContent = pendingSharedFiles.length
+        ? `Masukkan PIN keluarga untuk mengunggah ${pendingSharedFiles.length} file yang dibagikan.`
+        : 'Masukkan PIN keluarga untuk mengakses arsip digital.';
       if (errorMsg) {
         el('lockError').textContent = errorMsg;
         el('lockError').classList.remove('hidden');
@@ -1356,6 +1570,323 @@
       return data;
     }
 
+    // === INDEXEDDB READER UNTUK FILE SHARE TO ===
+    function openShareDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB tidak tersedia'));
+          return;
+        }
+        const req = indexedDB.open(SHARE_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(SHARE_STORE)) {
+            db.createObjectStore(SHARE_STORE, { autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function readAndClearSharedFiles() {
+      try {
+        const db = await openShareDb();
+        return await new Promise(resolve => {
+          const tx = db.transaction(SHARE_STORE, 'readwrite');
+          const store = tx.objectStore(SHARE_STORE);
+          const getReq = store.getAll();
+          let records = [];
+          getReq.onsuccess = () => {
+            records = Array.isArray(getReq.result) ? getReq.result : [];
+            store.clear();
+          };
+          tx.oncomplete = () => {
+            db.close();
+            const parsed = records
+              .filter(r => r && r.buffer)
+              .map(r => {
+                const file = new File([r.buffer], r.name || 'file', {
+                  type: r.type || 'application/octet-stream'
+                });
+                const isImg = String(file.type || '').startsWith('image/');
+                return {
+                  file,
+                  originalName: file.name,
+                  customName: file.name,
+                  tooLarge: file.size > MAX_FILE_SIZE_BYTES,
+                  previewUrl: isImg ? URL.createObjectURL(file) : ''
+                };
+              });
+            resolve(parsed);
+          };
+          tx.onerror = () => {
+            db.close();
+            resolve([]);
+          };
+          tx.onabort = () => {
+            db.close();
+            resolve([]);
+          };
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function revokeShareItemUrl(item) {
+      if (item && item.previewUrl) {
+        try { URL.revokeObjectURL(item.previewUrl); } catch (e) {}
+        item.previewUrl = '';
+      }
+    }
+
+    function closeShareModal(clearData = false) {
+      el('shareModal').classList.remove('open');
+      el('shareUploadStatus').classList.add('hidden');
+      el('shareUploadStatus').textContent = '';
+      if (clearData) {
+        pendingSharedFiles.forEach(revokeShareItemUrl);
+        pendingSharedFiles = [];
+        shareTargetStack = [];
+      }
+    }
+
+    function getShareTargetId() {
+      return shareTargetStack.length
+        ? shareTargetStack[shareTargetStack.length - 1].id
+        : '';
+    }
+
+    function getShareTargetName() {
+      return shareTargetStack.length
+        ? shareTargetStack[shareTargetStack.length - 1].name
+        : 'ARDIGA';
+    }
+
+    function getShareBreadcrumb() {
+      if (!shareTargetStack.length) return 'ARDIGA (Utama)';
+      return ['ARDIGA', ...shareTargetStack.map(s => s.name)].join(' › ');
+    }
+
+    function updateShareButtons() {
+      const validCount = pendingSharedFiles.filter(f => !f.tooLarge).length;
+      const btn = el('confirmShareBtn');
+      const countEl = el('shareCountText');
+      countEl.textContent = `${pendingSharedFiles.length} file diterima dari menu berbagi.`;
+
+      if (isShareUploading) {
+        btn.disabled = true;
+        el('cancelShareBtn').disabled = true;
+        return;
+      }
+
+      el('cancelShareBtn').disabled = false;
+      if (validCount === 0) {
+        btn.disabled = true;
+        btn.textContent = 'Tidak Ada File Valid';
+      } else {
+        btn.disabled = false;
+        btn.textContent = `Unggah (${validCount}) ke ${getShareTargetName()}`;
+      }
+    }
+
+    function renderShareFiles() {
+      const listEl = el('shareFileList');
+      let html = '';
+      pendingSharedFiles.forEach((item, idx) => {
+        const thumb = item.previewUrl
+          ? `<img src="${escapeAttr(item.previewUrl)}" alt="" />`
+          : ICONS.fileOutline;
+        html += `
+          <div class="share-file-item ${item.tooLarge ? 'is-invalid' : ''}">
+            <div class="share-thumb">${thumb}</div>
+            <div class="share-file-body">
+              <input class="share-name-input" type="text" data-share-name-idx="${idx}" value="${escapeAttr(item.customName)}" ${item.tooLarge || isShareUploading ? 'disabled' : ''} />
+              <p class="share-file-meta">${formatSize(item.file.size)}</p>
+              ${item.tooLarge ? `<p class="share-file-err">Melebihi batas maks. ${MAX_FILE_SIZE_MB} MB — akan dilewati</p>` : ''}
+            </div>
+            <button class="icon-btn share-remove-btn" type="button" data-share-del-idx="${idx}" aria-label="Hapus dari daftar" ${isShareUploading ? 'disabled' : ''}>
+              ${ICONS.closeX}
+            </button>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+
+      listEl.querySelectorAll('[data-share-name-idx]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const idx = Number(inp.dataset.shareNameIdx);
+          if (pendingSharedFiles[idx]) {
+            pendingSharedFiles[idx].customName = inp.value;
+          }
+        });
+      });
+
+      listEl.querySelectorAll('[data-share-del-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isShareUploading) return;
+          const idx = Number(btn.dataset.shareDelIdx);
+          const removed = pendingSharedFiles.splice(idx, 1);
+          removed.forEach(revokeShareItemUrl);
+          if (!pendingSharedFiles.length) {
+            closeShareModal(true);
+            return;
+          }
+          renderShareFiles();
+          updateShareButtons();
+        });
+      });
+
+      updateShareButtons();
+    }
+
+    function renderShareFolders(folders) {
+      const box = el('shareFolderList');
+      el('shareCurrentFolder').textContent = getShareBreadcrumb();
+      el('shareFolderBackBtn').classList.toggle('hidden', shareTargetStack.length === 0);
+
+      if (!folders || !folders.length) {
+        box.innerHTML = '<div class="share-folder-empty">Tidak ada sub-folder. File akan disimpan di folder ini.</div>';
+        return;
+      }
+
+      box.innerHTML = folders.map((f, idx) => `
+        <button class="share-folder-item" type="button" data-sf-id="${escapeAttr(f.id)}" data-sf-name="${escapeAttr(f.name)}" data-sf-idx="${idx}">
+          <span style="color:var(--icon-stroke);">${ICONS.folder}</span>
+          <span class="share-folder-name">${escapeHtml(f.name)}</span>
+          <span style="color:var(--text-muted);">${ICONS.chevronRight}</span>
+        </button>
+      `).join('');
+
+      box.querySelectorAll('[data-sf-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isShareUploading) return;
+          shareTargetStack.push({ id: btn.dataset.sfId, name: btn.dataset.sfName });
+          updateShareButtons();
+          loadShareFolders(btn.dataset.sfId);
+        });
+      });
+    }
+
+    async function loadShareFolders(folderId) {
+      const seq = ++shareFolderSeq;
+      const cached = getCachedFolder(folderId);
+      if (cached && Array.isArray(cached.folders)) {
+        renderShareFolders(cached.folders);
+      } else {
+        el('shareCurrentFolder').textContent = getShareBreadcrumb();
+        el('shareFolderBackBtn').classList.toggle('hidden', shareTargetStack.length === 0);
+        el('shareFolderList').innerHTML = '<div class="share-folder-empty">Memuat daftar folder...</div>';
+      }
+
+      try {
+        const res = await apiPost({ action: 'list', folderId });
+        if (res.ok && seq === shareFolderSeq) {
+          setCachedFolder(folderId, res);
+          renderShareFolders(res.folders || []);
+        }
+      } catch (err) {
+        if (err && err.isAuth) return;
+        if (!cached && seq === shareFolderSeq) {
+          el('shareFolderList').innerHTML = '<div class="share-folder-empty">Gagal memuat folder.</div>';
+        }
+      }
+    }
+
+    function openShareModal() {
+      if (!pendingSharedFiles.length) return;
+      shareTargetStack = [];
+      isShareUploading = false;
+      el('shareUploadStatus').classList.add('hidden');
+      renderShareFiles();
+      loadShareFolders('');
+      el('shareModal').classList.add('open');
+    }
+
+    el('shareFolderBackBtn').addEventListener('click', () => {
+      if (isShareUploading || !shareTargetStack.length) return;
+      shareTargetStack.pop();
+      updateShareButtons();
+      loadShareFolders(getShareTargetId());
+    });
+
+    el('cancelShareBtn').addEventListener('click', () => {
+      if (isShareUploading) return;
+      closeShareModal(true);
+    });
+
+    el('shareModal').addEventListener('click', e => {
+      if (e.target === el('shareModal') && !isShareUploading) {
+        closeShareModal(true);
+      }
+    });
+
+    el('confirmShareBtn').addEventListener('click', async () => {
+      if (isShareUploading) return;
+      const validItems = pendingSharedFiles.filter(f => !f.tooLarge);
+      if (!validItems.length) return;
+
+      isShareUploading = true;
+      const destId = getShareTargetId();
+      const destName = getShareTargetName();
+      const destStack = [...shareTargetStack];
+      const statusBox = el('shareUploadStatus');
+      const errors = [];
+      let uploadedCount = 0;
+
+      renderShareFiles();
+      statusBox.classList.remove('hidden');
+
+      for (let i = 0; i < validItems.length; i++) {
+        const item = validItems[i];
+        const finalName = String(item.customName || '').trim() || item.originalName;
+        statusBox.textContent = `Mengunggah (${i + 1}/${validItems.length}): ${finalName}...`;
+        try {
+          const base64 = await fileToBase64(item.file);
+          const res = await apiPost({
+            action: 'uploadFile',
+            parentId: destId,
+            fileName: finalName,
+            fileSize: item.file.size,
+            mimeType: item.file.type,
+            dataBase64: base64
+          });
+          if (!res.ok) {
+            errors.push(`${finalName}: ${res.error || 'Gagal upload'}`);
+          } else {
+            uploadedCount++;
+          }
+        } catch (err) {
+          if (err && err.isAuth) {
+            isShareUploading = false;
+            statusBox.classList.add('hidden');
+            return;
+          }
+          errors.push(`${finalName}: ${err.message}`);
+        }
+      }
+
+      isShareUploading = false;
+      closeShareModal(true);
+
+      if (uploadedCount > 0) {
+        clearCacheStorage();
+        navStack = destStack.map((s, idx) => ({
+          id: s.id,
+          name: s.name,
+          tone: idx === 0 ? getToneForFolder(s.name, 0) : getToneForFolder(destStack[0].name, 0)
+        }));
+        history.replaceState({ isArdiga: true, navStack: [...navStack] }, '');
+        await loadFolder(destId);
+        showToast(`${uploadedCount} file berhasil diunggah ke ${destName}`);
+      }
+
+      if (errors.length) {
+        showNotice('Sebagian file gagal diunggah: ' + errors.join(', '));
+      }
+    });
+
     // === LOGIN & LOGOUT ===
     el('togglePinBtn').addEventListener('click', () => {
       const input = el('pinInput');
@@ -1391,7 +1922,10 @@
         saveSessionToken(res.token, remember);
         showAppShell();
         history.replaceState({ isArdiga: true, navStack: [] }, '');
-        loadFolder('');
+        await loadFolder('');
+        if (pendingSharedFiles.length && getSessionToken()) {
+          openShareModal();
+        }
       } catch (err) {
         el('lockError').textContent = 'Koneksi gagal: ' + err.message;
         el('lockError').classList.remove('hidden');
@@ -1498,7 +2032,6 @@
 
       let html = '';
 
-      // Ringkasan Total Kategori & Dokumen di luar grid kotak
       if (isRoot && !isSearch && data.summary) {
         html += `
           <div class="summary-strip">
@@ -1510,7 +2043,6 @@
         `;
       }
 
-      // Grid kotak khusus untuk folder arsip
       html += '<div class="bento-grid">';
       (data.folders || []).forEach((f, idx) => {
         const tone = isRoot ? getToneForFolder(f.name, idx) : activeTone;
@@ -1838,7 +2370,7 @@
       }
     });
 
-    // === UPLOAD FILE ===
+    // === UPLOAD FILE MANUAL ===
     async function handleUploadFiles(fileList) {
       const files = Array.from(fileList || []);
       if (!files.length) return;
@@ -2025,14 +2557,32 @@
       });
     }
 
-    // Inisialisasi status autentikasi
-    if (getSessionToken()) {
-      showAppShell();
-      history.replaceState({ isArdiga: true, navStack: [] }, '');
-      loadFolder('');
-    } else {
-      showLockScreen();
+    // === INISIALISASI APLIKASI & PENANGKAP FILE SHARE ===
+    async function initApp() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('shared') === '1') {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.hash);
+        } catch (e) {}
+        const received = await readAndClearSharedFiles();
+        if (received.length) {
+          pendingSharedFiles = received;
+        }
+      }
+
+      if (getSessionToken()) {
+        showAppShell();
+        history.replaceState({ isArdiga: true, navStack: [] }, '');
+        await loadFolder('');
+        if (pendingSharedFiles.length && getSessionToken()) {
+          openShareModal();
+        }
+      } else {
+        showLockScreen();
+      }
     }
+
+    initApp();
   </script>
 </body>
 </html>
