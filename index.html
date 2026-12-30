@@ -1287,8 +1287,8 @@
     const AUTH_KEY = 'ardiga_session_v1';
     const DEVICE_KEY = 'ardiga_device_id';
     const INSTALL_DISMISS_KEY = 'ardiga_install_dismissed';
-    const SHARE_DB_NAME = 'ardiga_share_db';
-    const SHARE_STORE = 'pending_files';
+    const SHARE_CACHE = 'ardiga-share-tmp-v1';
+    let shareCheckPromise = null;
     const TONES = ['tone-sage', 'tone-sky', 'tone-peach', 'tone-lavender', 'tone-sand'];
 
     const ICONS = {
@@ -1570,68 +1570,117 @@
       return data;
     }
 
-    // === INDEXEDDB READER UNTUK FILE SHARE TO ===
-    function openShareDb() {
-      return new Promise((resolve, reject) => {
-        if (!('indexedDB' in window)) {
-          reject(new Error('IndexedDB tidak tersedia'));
-          return;
-        }
-        const req = indexedDB.open(SHARE_DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(SHARE_STORE)) {
-            db.createObjectStore(SHARE_STORE, { autoIncrement: true });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+        // === CACHE API READER UNTUK FILE SHARE TO ===
+    function getAppBaseUrl() {
+      const path = window.location.pathname;
+      const dir = path.endsWith('/') ? path : path.slice(0, path.lastIndexOf('/') + 1);
+      return window.location.origin + dir;
     }
 
-    async function readAndClearSharedFiles() {
-      try {
-        const db = await openShareDb();
-        return await new Promise(resolve => {
-          const tx = db.transaction(SHARE_STORE, 'readwrite');
-          const store = tx.objectStore(SHARE_STORE);
-          const getReq = store.getAll();
-          let records = [];
-          getReq.onsuccess = () => {
-            records = Array.isArray(getReq.result) ? getReq.result : [];
-            store.clear();
-          };
-          tx.oncomplete = () => {
-            db.close();
-            const parsed = records
-              .filter(r => r && r.buffer)
-              .map(r => {
-                const file = new File([r.buffer], r.name || 'file', {
-                  type: r.type || 'application/octet-stream'
-                });
-                const isImg = String(file.type || '').startsWith('image/');
-                return {
-                  file,
-                  originalName: file.name,
-                  customName: file.name,
-                  tooLarge: file.size > MAX_FILE_SIZE_BYTES,
-                  previewUrl: isImg ? URL.createObjectURL(file) : ''
-                };
-              });
-            resolve(parsed);
-          };
-          tx.onerror = () => {
-            db.close();
-            resolve([]);
-          };
-          tx.onabort = () => {
-            db.close();
-            resolve([]);
-          };
-        });
-      } catch (e) {
+    async function readAndClearSharedFiles(cameFromShareParam = false) {
+      if (!('caches' in window)) {
+        if (cameFromShareParam) {
+          showNotice('Share gagal: browser tidak mendukung Cache API.');
+        }
         return [];
       }
+
+      try {
+        const hasCache = await caches.has(SHARE_CACHE);
+        if (!hasCache) {
+          if (cameFromShareParam) {
+            showNotice('Sinyal share diterima (?shared=1), tetapi data file tidak ditemukan di cache. Pastikan sw.js sudah versi v8.');
+          }
+          return [];
+        }
+
+        const cache = await caches.open(SHARE_CACHE);
+        const metaUrl = new URL('./__ardiga_share__/meta', getAppBaseUrl()).href;
+        const metaRes = await cache.match(metaUrl);
+        if (!metaRes) {
+          await caches.delete(SHARE_CACHE);
+          if (cameFromShareParam) {
+            showNotice('Sinyal share diterima (?shared=1), tetapi metadata file kosong.');
+          }
+          return [];
+        }
+
+        const meta = await metaRes.json();
+        if (!meta || meta.status !== 'ok' || !Array.isArray(meta.files) || !meta.files.length) {
+          await caches.delete(SHARE_CACHE);
+          showNotice('Share ke ARDIGA gagal: ' + ((meta && meta.message) || 'tidak ada file yang terbaca.'));
+          return [];
+        }
+
+        const parsed = [];
+        for (const fMeta of meta.files) {
+          const tooLarge = Boolean(fMeta.tooLarge || Number(fMeta.size || 0) > MAX_FILE_SIZE_BYTES);
+          const isEmpty = Boolean(fMeta.isEmpty || Number(fMeta.size || 0) <= 0);
+          let fileObj = null;
+          let previewUrl = '';
+
+          if (!tooLarge && !isEmpty) {
+            const fileRes = await cache.match(fMeta.key);
+            if (fileRes) {
+              const blob = await fileRes.blob();
+              fileObj = new File([blob], fMeta.name || 'arsip', {
+                type: fMeta.type || blob.type || 'application/octet-stream'
+              });
+              if (String(fileObj.type || '').startsWith('image/')) {
+                previewUrl = URL.createObjectURL(fileObj);
+              }
+            }
+          }
+
+          if (!fileObj && !tooLarge && !isEmpty) continue;
+
+          if (!fileObj) {
+            fileObj = new File([], fMeta.name || 'arsip', {
+              type: fMeta.type || 'application/octet-stream'
+            });
+          }
+
+          parsed.push({
+            file: fileObj,
+            displaySize: Number(fMeta.size || fileObj.size || 0),
+            originalName: fMeta.name || fileObj.name,
+            customName: fMeta.name || fileObj.name,
+            tooLarge,
+            isEmpty,
+            previewUrl
+          });
+        }
+
+        await caches.delete(SHARE_CACHE);
+
+        if (!parsed.length) {
+          showNotice('Data share terbaca, tetapi isi file gagal diambil dari cache.');
+        }
+        return parsed;
+      } catch (err) {
+        try { await caches.delete(SHARE_CACHE); } catch (e) {}
+        showNotice('Gagal membaca file share: ' + (err && err.message ? err.message : String(err)));
+        return [];
+      }
+    }
+
+    async function checkIncomingShare(cameFromShareParam = false) {
+      if (shareCheckPromise) return shareCheckPromise;
+      shareCheckPromise = (async () => {
+        const received = await readAndClearSharedFiles(cameFromShareParam);
+        if (!received.length) return;
+        pendingSharedFiles.forEach(revokeShareItemUrl);
+        pendingSharedFiles = received;
+        if (getSessionToken()) {
+          showAppShell();
+          openShareModal();
+        } else {
+          showLockScreen();
+        }
+      })().finally(() => {
+        shareCheckPromise = null;
+      });
+      return shareCheckPromise;
     }
 
     function revokeShareItemUrl(item) {
@@ -1670,7 +1719,7 @@
     }
 
     function updateShareButtons() {
-      const validCount = pendingSharedFiles.filter(f => !f.tooLarge).length;
+      const validCount = pendingSharedFiles.filter(f => !f.tooLarge && !f.isEmpty).length;
       const btn = el('confirmShareBtn');
       const countEl = el('shareCountText');
       countEl.textContent = `${pendingSharedFiles.length} file diterima dari menu berbagi.`;
@@ -1695,16 +1744,18 @@
       const listEl = el('shareFileList');
       let html = '';
       pendingSharedFiles.forEach((item, idx) => {
+        const isInvalid = item.tooLarge || item.isEmpty;
         const thumb = item.previewUrl
           ? `<img src="${escapeAttr(item.previewUrl)}" alt="" />`
           : ICONS.fileOutline;
         html += `
-          <div class="share-file-item ${item.tooLarge ? 'is-invalid' : ''}">
+          <div class="share-file-item ${isInvalid ? 'is-invalid' : ''}">
             <div class="share-thumb">${thumb}</div>
             <div class="share-file-body">
-              <input class="share-name-input" type="text" data-share-name-idx="${idx}" value="${escapeAttr(item.customName)}" ${item.tooLarge || isShareUploading ? 'disabled' : ''} />
-              <p class="share-file-meta">${formatSize(item.file.size)}</p>
+              <input class="share-name-input" type="text" data-share-name-idx="${idx}" value="${escapeAttr(item.customName)}" ${isInvalid || isShareUploading ? 'disabled' : ''} />
+              <p class="share-file-meta">${formatSize(item.displaySize)}</p>
               ${item.tooLarge ? `<p class="share-file-err">Melebihi batas maks. ${MAX_FILE_SIZE_MB} MB — akan dilewati</p>` : ''}
+              ${item.isEmpty ? `<p class="share-file-err">File kosong (0 B) — akan dilewati</p>` : ''}
             </div>
             <button class="icon-btn share-remove-btn" type="button" data-share-del-idx="${idx}" aria-label="Hapus dari daftar" ${isShareUploading ? 'disabled' : ''}>
               ${ICONS.closeX}
@@ -1824,7 +1875,7 @@
 
     el('confirmShareBtn').addEventListener('click', async () => {
       if (isShareUploading) return;
-      const validItems = pendingSharedFiles.filter(f => !f.tooLarge);
+      const validItems = pendingSharedFiles.filter(f => !f.tooLarge && !f.isEmpty);
       if (!validItems.length) return;
 
       isShareUploading = true;
@@ -1922,10 +1973,10 @@
         saveSessionToken(res.token, remember);
         showAppShell();
         history.replaceState({ isArdiga: true, navStack: [] }, '');
-        await loadFolder('');
         if (pendingSharedFiles.length && getSessionToken()) {
           openShareModal();
         }
+        loadFolder('');
       } catch (err) {
         el('lockError').textContent = 'Koneksi gagal: ' + err.message;
         el('lockError').classList.remove('hidden');
@@ -2551,34 +2602,41 @@
       showToast('ARDIGA berhasil diinstal');
     });
 
-    if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => reg.update().catch(() => {}))
+          .catch(err => showNotice('Service Worker gagal aktif: ' + (err && err.message ? err.message : String(err))));
       });
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        checkIncomingShare(false);
+      }
+    });
+    window.addEventListener('pageshow', () => {
+      checkIncomingShare(false);
+    });
 
     // === INISIALISASI APLIKASI & PENANGKAP FILE SHARE ===
     async function initApp() {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('shared') === '1') {
+      const cameFromShare = params.get('shared') === '1';
+      if (cameFromShare) {
         try {
           history.replaceState(null, '', window.location.pathname + window.location.hash);
         } catch (e) {}
-        const received = await readAndClearSharedFiles();
-        if (received.length) {
-          pendingSharedFiles = received;
-        }
       }
 
       if (getSessionToken()) {
         showAppShell();
         history.replaceState({ isArdiga: true, navStack: [] }, '');
-        await loadFolder('');
-        if (pendingSharedFiles.length && getSessionToken()) {
-          openShareModal();
-        }
+        await checkIncomingShare(cameFromShare);
+        loadFolder('');
       } else {
-        showLockScreen();
+        await checkIncomingShare(cameFromShare);
+        if (!getSessionToken()) showLockScreen();
       }
     }
 
