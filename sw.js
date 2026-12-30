@@ -1,69 +1,108 @@
-const CACHE_NAME = 'ardiga-shell-v7';
+const CACHE_NAME = 'ardiga-shell-v8';
 const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 const OPTIONAL_ASSETS = ['./icon-192.png', './icon-512.png'];
 
-const SHARE_DB_NAME = 'ardiga_share_db';
-const SHARE_STORE = 'pending_files';
+const SHARE_CACHE = 'ardiga-share-tmp-v1';
+const MAX_SHARE_FILE_BYTES = 5 * 1024 * 1024;
 
-function openShareDb() {
-  return new Promise((resolve, reject) => {
-    const req = indexedDB.open(SHARE_DB_NAME, 1);
-    req.onupgradeneeded = () => {
-      const db = req.result;
-      if (!db.objectStoreNames.contains(SHARE_STORE)) {
-        db.createObjectStore(SHARE_STORE, { autoIncrement: true });
-      }
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
+function shareMetaUrl() {
+  return new URL('./__ardiga_share__/meta', self.registration.scope).href;
 }
 
-async function saveSharedFiles(items) {
-  const db = await openShareDb();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(SHARE_STORE, 'readwrite');
-    const store = tx.objectStore(SHARE_STORE);
-    store.clear();
-    items.forEach(item => store.add(item));
-    tx.oncomplete = () => {
-      db.close();
-      resolve();
-    };
-    tx.onerror = () => {
-      db.close();
-      reject(tx.error);
-    };
-    tx.onabort = () => {
-      db.close();
-      reject(tx.error || new Error('Transaksi IndexedDB dibatalkan'));
-    };
-  });
+function shareFileUrl(index) {
+  return new URL('./__ardiga_share__/file-' + index, self.registration.scope).href;
+}
+
+async function clearShareCache() {
+  try {
+    await caches.delete(SHARE_CACHE);
+  } catch (e) {}
+}
+
+async function writeShareMeta(meta) {
+  const cache = await caches.open(SHARE_CACHE);
+  await cache.put(
+    shareMetaUrl(),
+    new Response(JSON.stringify(meta), {
+      headers: { 'Content-Type': 'application/json' }
+    })
+  );
 }
 
 async function handleShareTarget(req) {
+  await clearShareCache();
+
   try {
     const formData = await req.formData();
-    const rawFiles = formData
-      .getAll('files')
-      .filter(item => item && typeof item !== 'string' && item.size > 0);
+    const fieldSummary = [];
+    const collected = [];
 
-    if (rawFiles.length > 0) {
-      const serialized = await Promise.all(
-        rawFiles.map(async f => ({
-          name: f.name || ('arsip-' + Date.now()),
-          type: f.type || 'application/octet-stream',
-          size: f.size,
-          buffer: await f.arrayBuffer()
-        }))
-      );
-      await saveSharedFiles(serialized);
+    for (const [key, val] of formData.entries()) {
+      const isFile = Boolean(val && typeof val !== 'string' && typeof val.size === 'number');
+      fieldSummary.push(`${key}:${isFile ? 'file(' + val.size + ')' : 'text'}`);
+      if (isFile) collected.push(val);
     }
-  } catch (e) {
-    // Tetap lanjut redirect agar aplikasi tidak macet
+
+    if (!collected.length) {
+      await writeShareMeta({
+        ts: Date.now(),
+        status: 'empty',
+        message: 'Tidak ada data file yang diterima. Field: ' + (fieldSummary.join(', ') || 'kosong'),
+        files: []
+      });
+    } else {
+      const cache = await caches.open(SHARE_CACHE);
+      const filesMeta = [];
+
+      for (let i = 0; i < collected.length; i++) {
+        const f = collected[i];
+        const name = f.name || ('arsip-' + Date.now() + '-' + i);
+        const type = f.type || 'application/octet-stream';
+        const size = Number(f.size || 0);
+        const tooLarge = size > MAX_SHARE_FILE_BYTES;
+        const isEmpty = size <= 0;
+
+        if (!tooLarge && !isEmpty) {
+          const bytes = f.arrayBuffer
+            ? await f.arrayBuffer()
+            : await new Response(f).arrayBuffer();
+          await cache.put(
+            shareFileUrl(i),
+            new Response(bytes, {
+              headers: { 'Content-Type': type }
+            })
+          );
+        }
+
+        filesMeta.push({
+          key: shareFileUrl(i),
+          name,
+          type,
+          size,
+          tooLarge,
+          isEmpty
+        });
+      }
+
+      await writeShareMeta({
+        ts: Date.now(),
+        status: 'ok',
+        message: '',
+        files: filesMeta
+      });
+    }
+  } catch (err) {
+    try {
+      await writeShareMeta({
+        ts: Date.now(),
+        status: 'error',
+        message: (err && err.message) ? err.message : String(err),
+        files: []
+      });
+    } catch (e2) {}
   }
 
-  const redirectUrl = new URL('./?shared=1', self.registration.scope).href;
+  const redirectUrl = new URL('./?shared=1&st=' + Date.now(), self.registration.scope).href;
   return Response.redirect(redirectUrl, 303);
 }
 
@@ -81,7 +120,11 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter(k => k !== CACHE_NAME && k !== SHARE_CACHE)
+          .map(k => caches.delete(k))
+      )
     ).then(() => self.clients.claim())
   );
 });
@@ -90,20 +133,25 @@ self.addEventListener('fetch', event => {
   const req = event.request;
   const url = new URL(req.url);
 
-  // Tangkap file kiriman dari menu Share Android (Web Share Target)
   if (
     req.method === 'POST' &&
     url.origin === self.location.origin &&
-    url.pathname.endsWith('/share-target')
+    /\/share-target\/?$/.test(url.pathname)
   ) {
     event.respondWith(handleShareTarget(req));
     return;
   }
 
   if (req.method !== 'GET') return;
-
-  // Jangan intercept request API Google Apps Script / domain lain
   if (url.origin !== self.location.origin) return;
+
+  // Jangan simpan ?shared=1 ke cache shell agar tidak menampilkan respons lama
+  if (url.searchParams.get('shared') === '1') {
+    event.respondWith(
+      fetch(req).catch(() => caches.match('./index.html'))
+    );
+    return;
+  }
 
   event.respondWith(
     fetch(req)
@@ -114,6 +162,6 @@ self.addEventListener('fetch', event => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then(cached => cached || caches.match('./index.html')))
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(cached => cached || caches.match('./index.html')))
   );
 });
