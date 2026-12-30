@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#334155" />
+  <meta name="theme-color" content="#0F172A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="ARDIGA" />
@@ -62,6 +62,80 @@
       background-color: var(--bg-mist);
       color: var(--text-main);
       min-height: 100vh;
+    }
+
+    /* Banner Pop-up Instal Aplikasi (melayang & ramping) */
+    .install-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: #0F172A;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+      z-index: 70;
+    }
+    .install-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      display: block;
+      background: #1E293B;
+    }
+    .install-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .install-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .install-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #CBD5E1;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .install-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .install-btn-yes {
+      border: none;
+      background: #F59E0B;
+      color: #0F172A;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .install-btn-no {
+      border: none;
+      background: transparent;
+      color: #CBD5E1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 8px;
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
     /* Layar Login PIN */
@@ -193,7 +267,7 @@
       min-height: 100vh;
     }
 
-    header.home-header { margin-bottom: 16px; }
+    header.home-header { margin-bottom: 12px; }
     .header-top {
       display: flex;
       align-items: flex-start;
@@ -271,7 +345,7 @@
 
     .search-box {
       position: relative;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .search-input {
       width: 100%;
@@ -296,6 +370,47 @@
       pointer-events: none;
     }
 
+    /* Baris Ringkasan Statistik (bukan kotak agar terpisah dari folder) */
+    .summary-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 2px 4px 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--ivory-border);
+      flex-wrap: wrap;
+    }
+    .summary-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .summary-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--slate-btn);
+      opacity: 0.78;
+    }
+    .summary-item strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .summary-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--ivory-border);
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 0 2px 10px;
+    }
+
     .bento-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -316,8 +431,6 @@
       min-height: 132px;
     }
     .card:active { transform: scale(0.975); }
-    .card.is-static { cursor: default; }
-    .card.is-static:active { transform: none; }
 
     .icon-box {
       width: 40px;
@@ -696,22 +809,59 @@
       display: none;
     }
     .toast.open { display: block; }
+
+    /* Tata Letak Responsif untuk Tablet Android Landscape */
+    @media (min-width: 768px) {
+      .app {
+        max-width: 920px;
+        padding: 26px 28px 110px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .file-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .fab-wrap {
+        left: auto;
+        right: 28px;
+        transform: none;
+        width: 300px;
+        max-width: 300px;
+      }
+      .file-sheet {
+        max-width: 460px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .app {
+        max-width: 1100px;
+      }
+      .bento-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
     .hidden { display: none !important; }
     svg { display: block; flex-shrink: 0; }
   </style>
 </head>
 <body>
+  <!-- Pop-up Instal Aplikasi -->
   <div id="installBanner" class="install-banner hidden" role="dialog" aria-label="Instal aplikasi ARDIGA">
-  <img class="install-icon" src="./icon-192.png" alt="ARDIGA" onerror="this.src='./icon.svg'" />
-  <div class="install-info">
-    <p class="install-title">Instal ARDIGA</p>
-    <p class="install-sub">Pasang ke layar utama agar lebih cepat dibuka</p>
+    <img class="install-icon" src="./icon-192.png" alt="ARDIGA" width="36" height="36" onerror="this.src='./icon.svg'" />
+    <div class="install-info">
+      <p class="install-title">Instal ARDIGA</p>
+      <p class="install-sub">Pasang ke layar utama agar lebih cepat dibuka</p>
+    </div>
+    <div class="install-actions">
+      <button id="installLaterBtn" class="install-btn-no" type="button">Nanti</button>
+      <button id="installNowBtn" class="install-btn-yes" type="button">Instal</button>
+    </div>
   </div>
-  <div class="install-actions">
-    <button id="installLaterBtn" class="install-btn-no" type="button">Nanti</button>
-    <button id="installNowBtn" class="install-btn-yes" type="button">Instal</button>
-  </div>
-</div>
 
   <!-- Layar Autentikasi PIN Keluarga -->
   <section id="lockScreen" class="lock-screen hidden">
@@ -929,7 +1079,6 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // Ganti dengan URL Web App Google Apps Script Anda
     const API_URL = 'https://script.google.com/macros/s/AKfycbzamk4upjy18-znAJjUKe8oJEQs0JtI2CrOzYj4UjxMmboxLmM4JNcboGzXYGyhSFM/exec';
 
     const MAX_FILE_SIZE_MB = 5;
@@ -937,6 +1086,7 @@
     const CACHE_PREFIX = 'ardiga_cache_v3_';
     const AUTH_KEY = 'ardiga_session_v1';
     const DEVICE_KEY = 'ardiga_device_id';
+    const INSTALL_DISMISS_KEY = 'ardiga_install_dismissed';
     const TONES = ['tone-sage', 'tone-sky', 'tone-peach', 'tone-lavender', 'tone-sand'];
 
     const ICONS = {
@@ -960,31 +1110,42 @@
     let searchTimer = null;
     let toastTimer = null;
     let currentBlobUrl = null;
+    let deferredInstallPrompt = null;
 
     const el = id => document.getElementById(id);
 
     // === UTILITAS AUTENTIKASI & DEVICE ID ===
     function getDeviceId() {
-      let id = localStorage.getItem(DEVICE_KEY);
-      if (!id) {
-        id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(36).slice(2));
-        localStorage.setItem(DEVICE_KEY, id);
+      try {
+        let id = localStorage.getItem(DEVICE_KEY);
+        if (!id) {
+          id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(36).slice(2));
+          localStorage.setItem(DEVICE_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev-' + Date.now();
       }
-      return id;
     }
 
     function getSessionToken() {
-      return sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY) || '';
+      try {
+        return sessionStorage.getItem(AUTH_KEY) || localStorage.getItem(AUTH_KEY) || '';
+      } catch (e) {
+        return '';
+      }
     }
 
     function saveSessionToken(token, remember) {
-      sessionStorage.removeItem(AUTH_KEY);
-      localStorage.removeItem(AUTH_KEY);
-      if (remember) {
-        localStorage.setItem(AUTH_KEY, token);
-      } else {
-        sessionStorage.setItem(AUTH_KEY, token);
-      }
+      try {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY);
+        if (remember) {
+          localStorage.setItem(AUTH_KEY, token);
+        } else {
+          sessionStorage.setItem(AUTH_KEY, token);
+        }
+      } catch (e) {}
     }
 
     function clearCacheStorage() {
@@ -997,8 +1158,10 @@
     }
 
     function clearSessionAndCache() {
-      sessionStorage.removeItem(AUTH_KEY);
-      localStorage.removeItem(AUTH_KEY);
+      try {
+        sessionStorage.removeItem(AUTH_KEY);
+        localStorage.removeItem(AUTH_KEY);
+      } catch (e) {}
       clearCacheStorage();
       navStack = [];
       currentData = null;
@@ -1171,7 +1334,7 @@
       }
     }
 
-    // === API CLIENT (Semua lewat POST agar token tidak ada di URL) ===
+    // === API CLIENT ===
     async function apiPost(payload, skipAuthCheck = false) {
       const body = skipAuthCheck
         ? payload
@@ -1333,23 +1496,22 @@
         ? null
         : (navStack[navStack.length - 1]?.tone || 'tone-sage');
 
-      let html = '<div class="bento-grid">';
+      let html = '';
 
+      // Ringkasan Total Kategori & Dokumen di luar grid kotak
       if (isRoot && !isSearch && data.summary) {
         html += `
-          <div class="card tone-lavender is-static">
-            <div class="icon-box">${ICONS.folder}</div>
-            <p class="card-title">Total Kategori</p>
-            <p class="card-meta">${data.summary.totalCategories} Kategori</p>
+          <div class="summary-strip">
+            <span class="summary-item">${ICONS.folder}<strong>${data.summary.totalCategories}</strong> Kategori</span>
+            <span class="summary-divider" aria-hidden="true"></span>
+            <span class="summary-item">${ICONS.doc}<strong>${data.summary.totalDocuments}</strong> Dokumen</span>
           </div>
-          <div class="card tone-sand is-static">
-            <div class="icon-box">${ICONS.doc}</div>
-            <p class="card-title">Total Dokumen</p>
-            <p class="card-meta">${data.summary.totalDocuments} File</p>
-          </div>
+          <p class="section-label">Folder Arsip</p>
         `;
       }
 
+      // Grid kotak khusus untuk folder arsip
+      html += '<div class="bento-grid">';
       (data.folders || []).forEach((f, idx) => {
         const tone = isRoot ? getToneForFolder(f.name, idx) : activeTone;
         const icon = getIconForFolder(f.name, isRoot);
@@ -1362,7 +1524,6 @@
           </div>
         `;
       });
-
       html += '</div>';
 
       if (data.files && data.files.length) {
@@ -1802,10 +1963,61 @@
         '"': '&' + 'quot;',
         "'": '&' + '#39;'
       }[m]));
-     }
-     function escapeAttr(s) {
-       return escapeHtml(s);
     }
+    function escapeAttr(s) {
+      return escapeHtml(s);
+    }
+
+    // === POP-UP INSTAL APLIKASI (PWA) ===
+    function isAppInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+    }
+
+    function isInstallDismissed() {
+      try {
+        return sessionStorage.getItem(INSTALL_DISMISS_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function hideInstallBanner() {
+      const banner = el('installBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      if (!isAppInstalled() && !isInstallDismissed()) {
+        const banner = el('installBanner');
+        if (banner) banner.classList.remove('hidden');
+      }
+    });
+
+    el('installNowBtn').addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      hideInstallBanner();
+      deferredInstallPrompt.prompt();
+      try {
+        await deferredInstallPrompt.userChoice;
+      } catch (e) {}
+      deferredInstallPrompt = null;
+    });
+
+    el('installLaterBtn').addEventListener('click', () => {
+      hideInstallBanner();
+      try {
+        sessionStorage.setItem(INSTALL_DISMISS_KEY, '1');
+      } catch (e) {}
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      hideInstallBanner();
+      showToast('ARDIGA berhasil diinstal');
+    });
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1821,65 +2033,6 @@
     } else {
       showLockScreen();
     }
-    // Pop-up Instal Aplikasi (PWA)
-let deferredInstallPrompt = null;
-const INSTALL_DISMISS_KEY = 'ardiga_install_dismissed';
-
-function isAppInstalled() {
-  return window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true;
-}
-
-function isInstallDismissed() {
-  try {
-    return sessionStorage.getItem(INSTALL_DISMISS_KEY) === '1';
-  } catch (e) {
-    return false;
-  }
-}
-
-function hideInstallBanner() {
-  const banner = el('installBanner');
-  if (banner) banner.classList.add('hidden');
-}
-
-window.addEventListener('beforeinstallprompt', event => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
-  if (!isAppInstalled() && !isInstallDismissed()) {
-    const banner = el('installBanner');
-    if (banner) banner.classList.remove('hidden');
-  }
-});
-
-const installNowBtn = el('installNowBtn');
-if (installNowBtn) {
-  installNowBtn.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    hideInstallBanner();
-    deferredInstallPrompt.prompt();
-    try {
-      await deferredInstallPrompt.userChoice;
-    } catch (e) {}
-    deferredInstallPrompt = null;
-  });
-}
-
-const installLaterBtn = el('installLaterBtn');
-if (installLaterBtn) {
-  installLaterBtn.addEventListener('click', () => {
-    hideInstallBanner();
-    try {
-      sessionStorage.setItem(INSTALL_DISMISS_KEY, '1');
-    } catch (e) {}
-  });
-}
-
-window.addEventListener('appinstalled', () => {
-  deferredInstallPrompt = null;
-  hideInstallBanner();
-  showToast('ARDIGA berhasil diinstal');
-});
   </script>
 </body>
 </html>
