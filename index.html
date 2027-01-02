@@ -105,6 +105,94 @@
       touch-action: manipulation;
     }
 
+    /* Bar Atas Mode Pilih Banyak */
+    .select-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.22);
+      z-index: 35;
+    }
+    .select-bar-close {
+      color: #FFFFFF;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+    }
+    .select-bar-close:active { background: rgba(255, 255, 255, 0.14); }
+    .select-bar-info { flex: 1; min-width: 0; }
+    .select-bar-title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.2; }
+    .select-bar-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #CBD5E1;
+      line-height: 1.2;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .select-all-btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
+    }
+    .select-all-btn:active { background: rgba(255, 255, 255, 0.18); }
+
+    /* Bar Bawah Aksi Massal */
+    .batch-bar {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 460px;
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-radius: 20px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      z-index: 35;
+    }
+    .batch-action-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.12s ease;
+    }
+    .batch-action-btn:active:not(:disabled) { background: #F1EFEA; }
+    .batch-action-btn.is-danger { color: var(--danger); }
+    .batch-action-btn.is-danger:active:not(:disabled) { background: var(--danger-bg); }
+    .batch-action-btn:disabled { opacity: 0.38; cursor: default; }
+
     /* Layar Login PIN */
     .lock-screen {
       min-height: 100vh;
@@ -210,12 +298,16 @@
       padding: 22px 18px 118px;
       min-height: 100vh;
     }
+    .app.is-selecting {
+      padding-top: 78px;
+      padding-bottom: 124px;
+    }
 
     header.home-header { margin-bottom: 12px; }
     .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
     .brand { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; margin: 0; color: var(--text-main); }
     .subtitle { font-size: 13px; color: var(--text-muted); margin: 2px 0 16px; }
-    .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .header-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 
     .icon-btn {
       border: 1px solid transparent;
@@ -307,6 +399,28 @@
       margin: 0 2px 10px;
     }
 
+    /* Checkbox Lingkaran Mode Pilih Banyak */
+    .select-check {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #94A3B8;
+      background: rgba(255, 255, 255, 0.92);
+      color: #FFFFFF;
+      place-items: center;
+      flex-shrink: 0;
+      pointer-events: none;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .app.is-selecting .select-check { display: grid; }
+    .app.is-selecting .card-more-btn,
+    .app.is-selecting .file-more-btn { display: none; }
+    .is-selected .select-check {
+      background: var(--slate-btn);
+      border-color: var(--slate-btn);
+    }
+
     /* Grid Folder Bento */
     .bento-grid {
       display: grid;
@@ -322,13 +436,25 @@
       border: 1px solid transparent;
       cursor: pointer;
       touch-action: manipulation;
-      transition: transform 0.1s ease;
+      transition: transform 0.1s ease, box-shadow 0.12s ease;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       min-height: 128px;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
     .card:active { transform: scale(0.975); }
+    .card .select-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+    }
+    .card.is-selected {
+      border-color: var(--slate-btn) !important;
+      box-shadow: 0 0 0 2px var(--slate-btn) inset, var(--shadow-card);
+    }
 
     .card-more-btn {
       position: absolute;
@@ -428,7 +554,7 @@
       color: #FFFFFF;
     }
 
-    /* Mode Baris: Satu daftar putih ramping dengan garis pemisah tipis */
+    /* Mode Baris */
     .file-ledger {
       background: #FFFFFF;
       border: 1px solid var(--ivory-border);
@@ -439,15 +565,14 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 2px 4px 2px 12px;
+      padding: 2px 6px 2px 12px;
       transition: background 0.12s ease;
     }
-    .file-row + .file-row {
-      border-top: 1px solid #EFECE6;
-    }
-    .file-row:active {
-      background: #F7F5F1;
-    }
+    .file-row + .file-row { border-top: 1px solid #EFECE6; }
+    .file-row:active { background: #F7F5F1; }
+    .file-row.is-selected { background: #E9EFF6; }
+    .file-row .select-check { margin-right: 4px; }
+
     .file-main {
       flex: 1;
       min-width: 0;
@@ -461,6 +586,9 @@
       color: var(--text-main);
       cursor: pointer;
       touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
     .file-badge {
       width: 44px;
@@ -502,19 +630,31 @@
     }
     .file-more-btn { width: 34px; height: 34px; color: var(--text-muted); flex-shrink: 0; }
 
-    /* Mode Pratinjau: Grid kartu media dengan thumbnail */
+    /* Mode Pratinjau */
     .file-preview-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
     .file-preview-card {
+      position: relative;
       background: #FFFFFF;
       border: 1px solid var(--ivory-border);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .file-preview-card .select-check {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 2;
+    }
+    .file-preview-card.is-selected {
+      border-color: var(--slate-btn);
+      box-shadow: 0 0 0 2px var(--slate-btn) inset;
     }
     .preview-card-main {
       border: none;
@@ -525,6 +665,9 @@
       touch-action: manipulation;
       display: block;
       width: 100%;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
     .preview-thumb-slot {
       width: 100%;
@@ -539,24 +682,16 @@
       overflow: hidden;
       position: relative;
     }
-    .preview-thumb-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .preview-thumb-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .preview-thumb-caption { font-size: 10.5px; color: var(--text-muted); font-weight: 500; }
+    .preview-card-foot { padding: 8px 6px 8px 10px; display: flex; align-items: flex-start; gap: 4px; }
+    .preview-card-text {
+      flex: 1;
+      min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
-    .preview-thumb-caption {
-      font-size: 10.5px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .preview-card-foot {
-      padding: 8px 6px 8px 10px;
-      display: flex;
-      align-items: flex-start;
-      gap: 4px;
-    }
-    .preview-card-text { flex: 1; min-width: 0; }
     .preview-card-name {
       font-size: 12.5px;
       font-weight: 600;
@@ -569,11 +704,7 @@
       margin: 0 0 3px;
       word-break: break-word;
     }
-    .preview-card-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin: 0;
-    }
+    .preview-card-meta { font-size: 11px; color: var(--text-muted); margin: 0; }
 
     /* Bottom Floating Action Bar */
     .overlay-backdrop { position: fixed; inset: 0; z-index: 25; display: none; }
@@ -730,6 +861,48 @@
     .modal input:focus { border-color: var(--slate-btn); }
     .modal-hint { font-size: 11.5px; color: var(--text-muted); margin: 0 0 12px; line-height: 1.35; }
 
+    /* Daftar Preview Hapus Massal */
+    .batch-preview-list {
+      background: #FFFFFF;
+      border: 1px solid var(--ivory-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin: 0 0 12px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+    .batch-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 3px 0;
+    }
+    .batch-preview-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #EFECE6;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .batch-preview-name {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .batch-preview-more {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin: 4px 0 0;
+      font-style: italic;
+    }
+
     /* Modal Preview File */
     .modal.modal-preview {
       max-width: 560px;
@@ -753,13 +926,7 @@
       overflow: auto;
     }
     .preview-box img { max-width: 100%; max-height: 48vh; border-radius: 8px; display: block; }
-    .preview-iframe {
-      width: 100%;
-      height: 46vh;
-      border: none;
-      border-radius: 8px;
-      background: #FFFFFF;
-    }
+    .preview-iframe { width: 100%; height: 46vh; border: none; border-radius: 8px; background: #FFFFFF; }
     .preview-text-pre {
       margin: 0;
       width: 100%;
@@ -787,12 +954,7 @@
       align-items: center;
       gap: 10px;
     }
-    .preview-quick-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 8px 0 6px;
-    }
+    .preview-quick-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
     .chip-btn {
       border: 1px solid var(--ivory-border);
       background: #FFFFFF;
@@ -918,13 +1080,10 @@
       padding: 9px 12px;
       border-radius: 10px;
       margin-top: 6px;
-    }
-    .transfer-msg {
-      font-size: 12px;
-      color: var(--danger);
-      margin: 4px 0 0;
       line-height: 1.35;
     }
+    .transfer-msg { font-size: 12px; color: var(--danger); margin: 4px 0 0; line-height: 1.35; }
+    .transfer-msg.is-info { color: var(--text-muted); }
 
     .modal-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .btn-ghost, .btn-primary, .btn-danger {
@@ -941,7 +1100,7 @@
     }
     .btn-ghost { border: 1px solid var(--ivory-border); background: transparent; color: var(--text-main); }
     .btn-primary { border: none; background: var(--slate-btn); color: #FFFFFF; }
-    .btn-primary:disabled, .btn-ghost:disabled { opacity: 0.5; cursor: default; }
+    .btn-primary:disabled, .btn-ghost:disabled, .btn-danger:disabled { opacity: 0.5; cursor: default; }
     .btn-danger { border: none; background: var(--danger); color: #FFFFFF; }
 
     .status { text-align: center; font-size: 13px; color: var(--text-muted); padding: 28px 12px; line-height: 1.5; }
@@ -952,13 +1111,14 @@
       margin-bottom: 14px;
       line-height: 1.4;
       color: var(--text-main);
+      word-break: break-word;
     }
     .notice-bar { background: #F9ECE3; border: 1px solid #EEDBC9; }
     .upload-banner { background: #E4EEF9; border: 1px solid #CFE0F2; font-weight: 600; }
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 84px;
+      bottom: 88px;
       transform: translateX(-50%);
       background: #1E293B;
       color: #FFFFFF;
@@ -977,10 +1137,12 @@
     /* Tata Letak Responsif Tablet Android Landscape */
     @media (min-width: 768px) {
       .app { max-width: 940px; padding: 26px 28px 110px; }
+      .app.is-selecting { padding-top: 82px; padding-bottom: 118px; }
       .bento-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .file-preview-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
       .fab-wrap { left: auto; right: 28px; transform: none; width: 300px; max-width: 300px; }
       .file-sheet { max-width: 460px; }
+      .batch-bar { max-width: 420px; }
     }
     @media (min-width: 1024px) {
       .app { max-width: 1100px; }
@@ -1004,6 +1166,20 @@
       <button id="installLaterBtn" class="install-btn-no" type="button">Nanti</button>
       <button id="installNowBtn" class="install-btn-yes" type="button">Instal</button>
     </div>
+  </div>
+
+  <!-- Bar Atas Mode Pilih Banyak -->
+  <div id="selectBar" class="select-bar hidden" role="toolbar" aria-label="Mode pilih banyak">
+    <button id="selectExitBtn" class="icon-btn select-bar-close" type="button" aria-label="Keluar mode pilih">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+      </svg>
+    </button>
+    <div class="select-bar-info">
+      <p id="selectCountTitle" class="select-bar-title">0 dipilih</p>
+      <p id="selectCountSub" class="select-bar-sub">Ketuk folder atau file untuk memilih</p>
+    </div>
+    <button id="selectAllBtn" class="select-all-btn" type="button">Pilih Semua</button>
   </div>
 
   <!-- Layar Autentikasi PIN Keluarga -->
@@ -1045,6 +1221,11 @@
         </div>
         <div class="header-actions">
           <span id="syncBadgeHome" class="sync-pill hidden">Menyinkronkan...</span>
+          <button id="selectModeHomeBtn" class="icon-btn" type="button" aria-label="Pilih banyak item" title="Pilih banyak">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </button>
           <button id="refreshHomeBtn" class="icon-btn" type="button" aria-label="Segarkan data" title="Segarkan data">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
@@ -1076,6 +1257,11 @@
       <h2 class="folder-title" id="folderTitle">Folder</h2>
       <div class="header-actions">
         <span id="syncBadgeFolder" class="sync-pill hidden">Menyinkronkan...</span>
+        <button id="selectModeFolderBtn" class="icon-btn" type="button" aria-label="Pilih banyak item" title="Pilih banyak">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+        </button>
         <button id="refreshFolderBtn" class="icon-btn" type="button" aria-label="Segarkan folder" title="Segarkan folder">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
@@ -1119,6 +1305,28 @@
       </button>
     </div>
     <button id="fabBtn" class="fab-btn" type="button">+ Tambah</button>
+  </div>
+
+  <!-- Dock Bawah Mode Pilih Banyak -->
+  <div id="batchBar" class="batch-bar hidden" role="toolbar" aria-label="Aksi massal">
+    <button id="batchMoveBtn" class="batch-action-btn" type="button" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6"/><path d="m15 14-3 3-3-3"/>
+      </svg>
+      <span>Pindahkan</span>
+    </button>
+    <button id="batchCopyBtn" class="batch-action-btn" type="button" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      <span>Salin</span>
+    </button>
+    <button id="batchDeleteBtn" class="batch-action-btn is-danger" type="button" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
+      </svg>
+      <span>Hapus</span>
+    </button>
   </div>
 
   <!-- Action Sheet untuk File -->
@@ -1221,7 +1429,7 @@
     </div>
   </div>
 
-  <!-- Modal Universal Pindahkan / Salin -->
+  <!-- Modal Universal Pindahkan / Salin (Tunggal & Massal) -->
   <div id="transferModal" class="modal-backdrop">
     <div class="modal modal-share">
       <h3 id="transferTitle">Pindahkan File</h3>
@@ -1246,10 +1454,25 @@
           <div id="transferFolderList" class="share-folder-list"></div>
         </div>
         <p id="transferHint" class="transfer-msg hidden"></p>
+        <div id="transferProgress" class="share-progress hidden"></div>
       </div>
       <div class="modal-actions">
         <button id="transferCancelBtn" class="btn-ghost" type="button">Batal</button>
         <button id="transferConfirmBtn" class="btn-primary" type="button">Pindahkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Hapus Massal -->
+  <div id="batchDeleteModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Hapus Item Terpilih?</h3>
+      <p id="batchDeleteDesc" class="modal-desc"></p>
+      <div id="batchDeleteList" class="batch-preview-list"></div>
+      <div id="batchDeleteProgress" class="share-progress hidden" style="margin-bottom:6px;"></div>
+      <div class="modal-actions">
+        <button id="cancelBatchDelete" class="btn-ghost" type="button">Batal</button>
+        <button id="confirmBatchDelete" class="btn-danger" type="button">Hapus</button>
       </div>
     </div>
   </div>
@@ -1426,12 +1649,13 @@
       moreDots: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>`,
       chevronRight: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
       closeX: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+      checkMark: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       listView: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>`,
       gridView: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`
     };
 
     const memCache = new Map();
-    const thumbCache = new Map(); // fileId -> dataUrl | null
+    const thumbCache = new Map();
     let navStack = [];
     let currentData = null;
     let rootFolderId = '';
@@ -1456,6 +1680,14 @@
         return 'list';
       }
     })();
+
+    // State khusus Mode Pilih Banyak (Multi-Select)
+    let isSelectMode = false;
+    const selectedItems = new Map(); // 'folder:<id>' | 'file:<id>' -> { kind, item, sourceEffectiveId }
+    let isBatchDeleting = false;
+    let batchDeleteTargetItems = [];
+    let ignoreClickUntil = 0;
+    let ignoreClickTarget = null;
 
     // State khusus fitur Share To
     let pendingSharedFiles = [];
@@ -1522,6 +1754,7 @@
       } catch (e) {}
       clearCacheStorage();
       thumbCache.clear();
+      exitSelectMode();
       navStack = [];
       currentData = null;
       rootFolderId = '';
@@ -1539,7 +1772,9 @@
       closeFolderSheet();
       closePreviewModal();
       closeTransferModal();
+      closeBatchDeleteModal();
       closeShareModal(false);
+      exitSelectMode();
       el('folderModal').classList.remove('open');
       el('renameModal').classList.remove('open');
       el('renameFolderModal').classList.remove('open');
@@ -1570,8 +1805,215 @@
     function showAppShell() {
       el('lockScreen').classList.add('hidden');
       el('appMain').classList.remove('hidden');
-      el('fabWrap').classList.remove('hidden');
+      el('fabWrap').classList.toggle('hidden', isSelectMode);
     }
+
+    // === UTILITAS MODE PILIH BANYAK ===
+    function selectionKey(kind, id) {
+      return `${kind}:${id}`;
+    }
+
+    function getSourceEffectiveId(item) {
+      return (item && item.parentId) || activeFolderId || rootFolderId || '';
+    }
+
+    function getVisibleSelectableEntries() {
+      const entries = [];
+      if (currentData && Array.isArray(currentData.folders)) {
+        currentData.folders.forEach(f => {
+          entries.push({ kind: 'folder', item: f, sourceEffectiveId: getSourceEffectiveId(f) });
+        });
+      }
+      if (currentData && Array.isArray(currentData.files)) {
+        currentData.files.forEach(fi => {
+          entries.push({ kind: 'file', item: fi, sourceEffectiveId: getSourceEffectiveId(fi) });
+        });
+      }
+      return entries;
+    }
+
+    function formatSelectionBreakdown(entries) {
+      let folderCount = 0;
+      let fileCount = 0;
+      entries.forEach(e => {
+        if (e.kind === 'folder') folderCount++;
+        else fileCount++;
+      });
+      const parts = [];
+      if (folderCount > 0) parts.push(`${folderCount} folder`);
+      if (fileCount > 0) parts.push(`${fileCount} file`);
+      return parts.join(' • ');
+    }
+
+    function enterSelectMode(initialEntry = null) {
+      const visible = getVisibleSelectableEntries();
+      if (!visible.length && !initialEntry) {
+        showToast('Belum ada file atau folder untuk dipilih');
+        return;
+      }
+      toggleFabMenu(false);
+      closeFileSheet();
+      closeFolderSheet();
+      isSelectMode = true;
+      if (initialEntry) {
+        const k = selectionKey(initialEntry.kind, initialEntry.item.id);
+        selectedItems.set(k, initialEntry);
+      }
+      el('appMain').classList.add('is-selecting');
+      el('selectBar').classList.remove('hidden');
+      el('batchBar').classList.remove('hidden');
+      el('fabWrap').classList.add('hidden');
+      syncSelectionDom();
+      updateSelectionBar();
+    }
+
+    function exitSelectMode() {
+      if (!isSelectMode && !selectedItems.size) return;
+      isSelectMode = false;
+      selectedItems.clear();
+      el('appMain').classList.remove('is-selecting');
+      el('selectBar').classList.add('hidden');
+      el('batchBar').classList.add('hidden');
+      if (getSessionToken() && !el('appMain').classList.contains('hidden')) {
+        el('fabWrap').classList.remove('hidden');
+      }
+      syncSelectionDom();
+    }
+
+    function toggleSelectItem(kind, item) {
+      if (!item) return;
+      const k = selectionKey(kind, item.id);
+      if (selectedItems.has(k)) {
+        selectedItems.delete(k);
+      } else {
+        selectedItems.set(k, {
+          kind,
+          item,
+          sourceEffectiveId: getSourceEffectiveId(item)
+        });
+      }
+      syncSelectionDom();
+      updateSelectionBar();
+    }
+
+    function syncSelectionDom() {
+      el('content').querySelectorAll('[data-select-key]').forEach(node => {
+        const selected = isSelectMode && selectedItems.has(node.dataset.selectKey);
+        node.classList.toggle('is-selected', selected);
+        node.setAttribute('aria-selected', selected ? 'true' : 'false');
+      });
+    }
+
+    function updateSelectionBar() {
+      const count = selectedItems.size;
+      const visible = getVisibleSelectableEntries();
+      const allVisibleSelected = visible.length > 0 && visible.every(e => selectedItems.has(selectionKey(e.kind, e.item.id)));
+
+      el('selectCountTitle').textContent = `${count} dipilih`;
+      el('selectCountSub').textContent = count > 0
+        ? formatSelectionBreakdown(Array.from(selectedItems.values()))
+        : 'Ketuk folder atau file untuk memilih';
+      el('selectAllBtn').textContent = allVisibleSelected ? 'Batal Semua' : 'Pilih Semua';
+      el('selectAllBtn').disabled = visible.length === 0;
+
+      const disabled = count === 0;
+      el('batchMoveBtn').disabled = disabled;
+      el('batchCopyBtn').disabled = disabled;
+      el('batchDeleteBtn').disabled = disabled;
+    }
+
+    function pruneSelectedItems(data) {
+      if (!isSelectMode || !data) return;
+      const validKeys = new Set();
+      (data.folders || []).forEach(f => validKeys.add(selectionKey('folder', f.id)));
+      (data.files || []).forEach(fi => validKeys.add(selectionKey('file', fi.id)));
+      Array.from(selectedItems.keys()).forEach(k => {
+        if (!validKeys.has(k)) selectedItems.delete(k);
+      });
+      syncSelectionDom();
+      updateSelectionBar();
+    }
+
+    function shouldIgnoreClick(elm) {
+      if (Date.now() < ignoreClickUntil && ignoreClickTarget === elm) {
+        ignoreClickTarget = null;
+        return true;
+      }
+      return false;
+    }
+
+    function attachLongPress(elm, getEntry) {
+      let timer = null;
+      let startX = 0;
+      let startY = 0;
+
+      const cancel = () => {
+        if (timer) {
+          clearTimeout(timer);
+          timer = null;
+        }
+      };
+
+      elm.addEventListener('touchstart', e => {
+        if (e.touches.length !== 1) { cancel(); return; }
+        if (e.target.closest('.card-more-btn, .file-more-btn')) { cancel(); return; }
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        cancel();
+        timer = setTimeout(() => {
+          timer = null;
+          const entry = getEntry();
+          if (!entry) return;
+          ignoreClickTarget = elm;
+          ignoreClickUntil = Date.now() + 700;
+          if (navigator.vibrate) {
+            try { navigator.vibrate(15); } catch (err) {}
+          }
+          if (!isSelectMode) {
+            enterSelectMode(entry);
+          } else {
+            toggleSelectItem(entry.kind, entry.item);
+          }
+        }, 460);
+      }, { passive: true });
+
+      elm.addEventListener('touchmove', e => {
+        if (!timer || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        if (Math.hypot(t.clientX - startX, t.clientY - startY) > 10) cancel();
+      }, { passive: true });
+
+      elm.addEventListener('touchend', cancel, { passive: true });
+      elm.addEventListener('touchcancel', cancel, { passive: true });
+    }
+
+    // Event tombol mode pilih banyak
+    el('selectModeHomeBtn').addEventListener('click', () => enterSelectMode());
+    el('selectModeFolderBtn').addEventListener('click', () => enterSelectMode());
+    el('selectExitBtn').addEventListener('click', () => exitSelectMode());
+    el('selectAllBtn').addEventListener('click', () => {
+      const visible = getVisibleSelectableEntries();
+      if (!visible.length) return;
+      const allSelected = visible.every(e => selectedItems.has(selectionKey(e.kind, e.item.id)));
+      if (allSelected) {
+        selectedItems.clear();
+      } else {
+        visible.forEach(e => selectedItems.set(selectionKey(e.kind, e.item.id), e));
+      }
+      syncSelectionDom();
+      updateSelectionBar();
+    });
+
+    el('batchMoveBtn').addEventListener('click', () => {
+      if (selectedItems.size) openBatchTransferModal('move');
+    });
+    el('batchCopyBtn').addEventListener('click', () => {
+      if (selectedItems.size) openBatchTransferModal('copy');
+    });
+    el('batchDeleteBtn').addEventListener('click', () => {
+      if (selectedItems.size) openBatchDeleteModal();
+    });
 
     // === CACHE LOKAL ===
     function cacheKey(folderId) {
@@ -1768,7 +2210,7 @@
       t.textContent = msg;
       t.classList.add('open');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('open'), 2800);
+      toastTimer = setTimeout(() => t.classList.remove('open'), 3000);
     }
 
     function showNotice(msg) {
@@ -2023,14 +2465,17 @@
       return String(val).replace(/["\\]/g, '\\$&');
     }
 
-    // === MODAL UNIVERSAL PINDAHKAN / SALIN ===
+    // === MODAL UNIVERSAL PINDAHKAN / SALIN (TUNGGAL & MASSAL) ===
     function closeTransferModal() {
       transferCtx = null;
       transferTargetStack = [];
       isTransferBusy = false;
       el('transferModal').classList.remove('open');
       el('transferHint').classList.add('hidden');
+      el('transferHint').classList.remove('is-info');
       el('transferHint').textContent = '';
+      el('transferProgress').classList.add('hidden');
+      el('transferProgress').textContent = '';
     }
 
     function getTransferTargetId() {
@@ -2057,17 +2502,8 @@
     function updateTransferUI() {
       if (!transferCtx) return;
       const isCopy = transferCtx.mode === 'copy';
-      const isFolder = transferCtx.kind === 'folder';
+      const isBatch = transferCtx.kind === 'batch';
       const destEff = getTransferTargetEffectiveId();
-      const srcEff = transferCtx.sourceEffectiveId || '';
-      const sameParent = Boolean(destEff && srcEff && destEff === srcEff);
-      const isSelfFolder = Boolean(isFolder && destEff && destEff === transferCtx.item.id);
-
-      if (isCopy && !transferNameCustomEdited) {
-        el('transferNameInput').value = sameParent
-          ? appendCopySuffix(transferCtx.item.name, isFolder)
-          : transferCtx.item.name;
-      }
 
       el('transferCurrentPath').textContent = getTransferBreadcrumb();
       el('transferBackBtn').classList.toggle('hidden', transferTargetStack.length === 0);
@@ -2075,6 +2511,7 @@
       const hint = el('transferHint');
       const confirmBtn = el('transferConfirmBtn');
       const cancelBtn = el('transferCancelBtn');
+      hint.classList.remove('is-info');
 
       if (isTransferBusy) {
         confirmBtn.disabled = true;
@@ -2086,6 +2523,56 @@
 
       cancelBtn.disabled = false;
       el('transferNameInput').disabled = false;
+
+      if (isBatch) {
+        const items = transferCtx.items || [];
+        const isSelfFolder = Boolean(destEff && transferCtx.selectedFolderIds.has(destEff));
+        const skipCount = !isCopy
+          ? items.filter(x => x.sourceEffectiveId && destEff && x.sourceEffectiveId === destEff).length
+          : 0;
+        const sameCopyCount = isCopy
+          ? items.filter(x => x.sourceEffectiveId && destEff && x.sourceEffectiveId === destEff).length
+          : 0;
+        const actionable = items.length - skipCount;
+
+        if (isSelfFolder) {
+          hint.textContent = 'Tidak dapat memilih folder yang sedang dipilih sebagai tujuan.';
+          hint.classList.remove('hidden');
+          confirmBtn.disabled = true;
+        } else if (!isCopy && actionable === 0) {
+          hint.textContent = 'Semua item yang dipilih sudah berada di folder ini. Pilih folder tujuan lain.';
+          hint.classList.remove('hidden');
+          confirmBtn.disabled = true;
+        } else if (!isCopy && skipCount > 0) {
+          hint.textContent = `${skipCount} item sudah berada di folder ini dan akan dilewati.`;
+          hint.classList.add('is-info');
+          hint.classList.remove('hidden');
+          confirmBtn.disabled = false;
+        } else if (isCopy && sameCopyCount > 0) {
+          hint.textContent = 'Item yang disalin ke folder yang sama otomatis diberi akhiran "(Salinan)".';
+          hint.classList.add('is-info');
+          hint.classList.remove('hidden');
+          confirmBtn.disabled = false;
+        } else {
+          hint.classList.add('hidden');
+          hint.textContent = '';
+          confirmBtn.disabled = false;
+        }
+
+        confirmBtn.textContent = `${isCopy ? 'Salin' : 'Pindahkan'} (${Math.max(0, actionable)}) ke ${getTransferTargetName()}`;
+        return;
+      }
+
+      const isFolder = transferCtx.kind === 'folder';
+      const srcEff = transferCtx.sourceEffectiveId || '';
+      const sameParent = Boolean(destEff && srcEff && destEff === srcEff);
+      const isSelfFolder = Boolean(isFolder && destEff && destEff === transferCtx.item.id);
+
+      if (isCopy && !transferNameCustomEdited) {
+        el('transferNameInput').value = sameParent
+          ? appendCopySuffix(transferCtx.item.name, isFolder)
+          : transferCtx.item.name;
+      }
 
       if (!isCopy && sameParent) {
         hint.textContent = `${isFolder ? 'Folder' : 'File'} sudah berada di lokasi ini. Pilih folder tujuan lain.`;
@@ -2111,11 +2598,17 @@
         return;
       }
       box.innerHTML = folders.map(f => {
-        const disabled = transferCtx && transferCtx.kind === 'folder' && f.id === transferCtx.item.id;
+        const disabled = Boolean(
+          transferCtx && (
+            (transferCtx.kind === 'folder' && f.id === transferCtx.item.id) ||
+            (transferCtx.kind === 'batch' && transferCtx.selectedFolderIds.has(f.id))
+          )
+        );
+        const tag = transferCtx?.kind === 'batch' ? ' (dipilih)' : ' (folder ini)';
         return `
           <button class="share-folder-item" type="button" data-tf-id="${escapeAttr(f.id)}" data-tf-name="${escapeAttr(f.name)}" ${disabled ? 'disabled' : ''}>
             <span style="color:var(--icon-stroke);">${ICONS.folder}</span>
-            <span class="share-folder-name">${escapeHtml(f.name)}${disabled ? ' (folder ini)' : ''}</span>
+            <span class="share-folder-name">${escapeHtml(f.name)}${disabled ? tag : ''}</span>
             ${disabled ? '' : `<span style="color:var(--text-muted);">${ICONS.chevronRight}</span>`}
           </button>
         `;
@@ -2168,13 +2661,7 @@
       const isFolder = kind === 'folder';
       const sourceEffectiveId = sourceFolderId || activeFolderId || rootFolderId || '';
 
-      transferCtx = {
-        kind,
-        mode,
-        item,
-        sourceEffectiveId,
-        fromActiveHeader
-      };
+      transferCtx = { kind, mode, item, sourceEffectiveId, fromActiveHeader };
       transferTargetStack = [];
       transferNameCustomEdited = false;
       isTransferBusy = false;
@@ -2185,6 +2672,31 @@
       el('transferNameHint').textContent = isFolder
         ? 'Folder baru akan dibuat di lokasi tujuan beserta seluruh isinya.'
         : 'Pertahankan ekstensi file agar tetap mudah dibuka.';
+      el('transferProgress').classList.add('hidden');
+
+      updateTransferUI();
+      loadTransferFolders('');
+      el('transferModal').classList.add('open');
+    }
+
+    function openBatchTransferModal(mode) {
+      const items = Array.from(selectedItems.values());
+      if (!items.length) return;
+      const isCopy = mode === 'copy';
+      const selectedFolderIds = new Set(
+        items.filter(x => x.kind === 'folder').map(x => x.item.id)
+      );
+
+      transferCtx = { kind: 'batch', mode, items, selectedFolderIds };
+      transferTargetStack = [];
+      transferNameCustomEdited = false;
+      isTransferBusy = false;
+
+      const breakdown = formatSelectionBreakdown(items);
+      el('transferTitle').textContent = `${isCopy ? 'Salin' : 'Pindahkan'} ${items.length} Item`;
+      el('transferDesc').textContent = `${breakdown} akan ${isCopy ? 'disalin' : 'dipindahkan'} ke folder tujuan. Perubahan otomatis tersinkron ke Google Drive.`;
+      el('transferNameWrap').classList.add('hidden');
+      el('transferProgress').classList.add('hidden');
 
       updateTransferUI();
       loadTransferFolders('');
@@ -2194,14 +2706,12 @@
     el('transferNameInput').addEventListener('input', () => {
       transferNameCustomEdited = true;
     });
-
     el('transferBackBtn').addEventListener('click', () => {
       if (isTransferBusy || !transferTargetStack.length) return;
       transferTargetStack.pop();
       updateTransferUI();
       loadTransferFolders(getTransferTargetId());
     });
-
     el('transferCancelBtn').addEventListener('click', () => {
       if (!isTransferBusy) closeTransferModal();
     });
@@ -2211,11 +2721,95 @@
 
     el('transferConfirmBtn').addEventListener('click', async () => {
       if (!transferCtx || isTransferBusy) return;
-      const { kind, mode, item, fromActiveHeader } = transferCtx;
-      const isCopy = mode === 'copy';
-      const isFolder = kind === 'folder';
+
       const targetFolderId = getTransferTargetId();
+      const targetEff = getTransferTargetEffectiveId();
       const targetName = getTransferTargetName();
+      const isCopy = transferCtx.mode === 'copy';
+
+      // Eksekusi Mode Massal
+      if (transferCtx.kind === 'batch') {
+        const items = transferCtx.items || [];
+        const actionable = [];
+        const skipped = [];
+
+        items.forEach(entry => {
+          if (!isCopy && entry.sourceEffectiveId && targetEff && entry.sourceEffectiveId === targetEff) {
+            skipped.push(entry.item.name);
+          } else {
+            actionable.push(entry);
+          }
+        });
+
+        if (!actionable.length) return;
+
+        isTransferBusy = true;
+        updateTransferUI();
+        const prog = el('transferProgress');
+        prog.classList.remove('hidden');
+
+        let successCount = 0;
+        const errors = [];
+
+        for (let i = 0; i < actionable.length; i++) {
+          const entry = actionable[i];
+          const isFolder = entry.kind === 'folder';
+          prog.textContent = `${isCopy ? 'Menyalin' : 'Memindahkan'} (${i + 1}/${actionable.length}): ${entry.item.name}...`;
+
+          let payload;
+          if (isFolder && isCopy) {
+            payload = { action: 'copyFolder', folderId: entry.item.id, targetFolderId };
+          } else if (isFolder && !isCopy) {
+            payload = { action: 'moveFolder', folderId: entry.item.id, targetFolderId };
+          } else if (!isFolder && isCopy) {
+            payload = { action: 'copyFile', fileId: entry.item.id, targetFolderId };
+          } else {
+            payload = { action: 'moveFile', fileId: entry.item.id, targetFolderId };
+          }
+
+          try {
+            const res = await apiPost(payload);
+            if (!res.ok) errors.push(`${entry.item.name}: ${res.error || 'Gagal'}`);
+            else successCount++;
+          } catch (err) {
+            if (err && err.isAuth) {
+              isTransferBusy = false;
+              closeTransferModal();
+              return;
+            }
+            errors.push(`${entry.item.name}: ${err.message}`);
+          }
+        }
+
+        isTransferBusy = false;
+        closeTransferModal();
+        clearCacheStorage();
+        exitSelectMode();
+
+        if (isSearchView && el('searchInput').value.trim()) {
+          await runSearch(el('searchInput').value.trim());
+        } else {
+          await loadFolder(activeFolderId);
+        }
+
+        if (successCount > 0) {
+          const skipNote = skipped.length ? ` (${skipped.length} dilewati)` : '';
+          showToast(`${successCount} item berhasil ${isCopy ? 'disalin' : 'dipindahkan'} ke ${targetName}${skipNote}`);
+        } else if (skipped.length && !errors.length) {
+          showToast(`${skipped.length} item dilewati karena sudah di folder tujuan`);
+        }
+
+        if (errors.length) {
+          showNotice(`Sebagian item gagal ${isCopy ? 'disalin' : 'dipindahkan'}: ${errors.join(' | ')}`);
+        } else {
+          showNotice('');
+        }
+        return;
+      }
+
+      // Eksekusi Mode Tunggal
+      const { kind, mode, item, fromActiveHeader } = transferCtx;
+      const isFolder = kind === 'folder';
       const newName = isCopy ? el('transferNameInput').value.trim() : '';
 
       if (isCopy && !newName) {
@@ -2226,6 +2820,8 @@
 
       isTransferBusy = true;
       updateTransferUI();
+      el('transferProgress').textContent = `${isCopy ? 'Menyalin' : 'Memindahkan'} "${item.name}"...`;
+      el('transferProgress').classList.remove('hidden');
 
       let payload;
       if (kind === 'file' && mode === 'move') {
@@ -2242,6 +2838,7 @@
         const res = await apiPost(payload);
         if (!res.ok) {
           isTransferBusy = false;
+          el('transferProgress').classList.add('hidden');
           el('transferHint').textContent = res.error || 'Operasi gagal.';
           el('transferHint').classList.remove('hidden');
           updateTransferUI();
@@ -2263,15 +2860,114 @@
           await loadFolder(activeFolderId);
         }
 
-        showToast(
-          `${isFolder ? 'Folder' : 'File'} berhasil ${isCopy ? 'disalin' : 'dipindahkan'} ke ${targetName}`
-        );
+        showToast(`${isFolder ? 'Folder' : 'File'} berhasil ${isCopy ? 'disalin' : 'dipindahkan'} ke ${targetName}`);
       } catch (err) {
         if (err && err.isAuth) return;
         isTransferBusy = false;
+        el('transferProgress').classList.add('hidden');
         el('transferHint').textContent = 'Gagal: ' + err.message;
         el('transferHint').classList.remove('hidden');
         updateTransferUI();
+      }
+    });
+
+    // === MODAL HAPUS MASSAL ===
+    function closeBatchDeleteModal() {
+      isBatchDeleting = false;
+      batchDeleteTargetItems = [];
+      el('batchDeleteModal').classList.remove('open');
+      el('batchDeleteProgress').classList.add('hidden');
+      el('batchDeleteProgress').textContent = '';
+      el('cancelBatchDelete').disabled = false;
+      el('confirmBatchDelete').disabled = false;
+    }
+
+    function openBatchDeleteModal() {
+      const items = Array.from(selectedItems.values());
+      if (!items.length) return;
+      batchDeleteTargetItems = items;
+      isBatchDeleting = false;
+
+      const hasFolder = items.some(x => x.kind === 'folder');
+      const breakdown = formatSelectionBreakdown(items);
+      el('batchDeleteDesc').innerHTML = `<b>${escapeHtml(breakdown)}</b> akan dipindahkan ke <b>Sampah Google Drive</b> dan masih bisa dipulihkan dalam 30 hari.${hasFolder ? ' Seluruh isi folder yang dipilih juga ikut terhapus.' : ''}`;
+
+      const shown = items.slice(0, 5);
+      const rest = items.length - shown.length;
+      el('batchDeleteList').innerHTML = shown.map(x => `
+        <div class="batch-preview-item">
+          <span class="batch-preview-tag">${x.kind === 'folder' ? 'Folder' : 'File'}</span>
+          <span class="batch-preview-name">${escapeHtml(x.item.name)}</span>
+        </div>
+      `).join('') + (rest > 0 ? `<p class="batch-preview-more">...dan ${rest} item lainnya</p>` : '');
+
+      el('batchDeleteProgress').classList.add('hidden');
+      el('cancelBatchDelete').disabled = false;
+      el('confirmBatchDelete').disabled = false;
+      el('batchDeleteModal').classList.add('open');
+    }
+
+    el('cancelBatchDelete').addEventListener('click', () => {
+      if (!isBatchDeleting) closeBatchDeleteModal();
+    });
+    el('batchDeleteModal').addEventListener('click', e => {
+      if (e.target === el('batchDeleteModal') && !isBatchDeleting) closeBatchDeleteModal();
+    });
+
+    el('confirmBatchDelete').addEventListener('click', async () => {
+      if (isBatchDeleting || !batchDeleteTargetItems.length) return;
+      const targets = [...batchDeleteTargetItems];
+
+      isBatchDeleting = true;
+      el('cancelBatchDelete').disabled = true;
+      el('confirmBatchDelete').disabled = true;
+      const prog = el('batchDeleteProgress');
+      prog.classList.remove('hidden');
+
+      let deletedCount = 0;
+      const errors = [];
+
+      for (let i = 0; i < targets.length; i++) {
+        const entry = targets[i];
+        const isFolder = entry.kind === 'folder';
+        prog.textContent = `Menghapus (${i + 1}/${targets.length}): ${entry.item.name}...`;
+        try {
+          const payload = isFolder
+            ? { action: 'deleteFolder', folderId: entry.item.id }
+            : { action: 'deleteFile', fileId: entry.item.id };
+          const res = await apiPost(payload);
+          if (!res.ok) {
+            errors.push(`${entry.item.name}: ${res.error || 'Gagal hapus'}`);
+          } else {
+            deletedCount++;
+            if (!isFolder) thumbCache.delete(entry.item.id);
+          }
+        } catch (err) {
+          if (err && err.isAuth) {
+            closeBatchDeleteModal();
+            return;
+          }
+          errors.push(`${entry.item.name}: ${err.message}`);
+        }
+      }
+
+      closeBatchDeleteModal();
+      clearCacheStorage();
+      exitSelectMode();
+
+      if (isSearchView && el('searchInput').value.trim()) {
+        await runSearch(el('searchInput').value.trim());
+      } else {
+        await loadFolder(activeFolderId);
+      }
+
+      if (deletedCount > 0) {
+        showToast(`${deletedCount} item dipindahkan ke Sampah`);
+      }
+      if (errors.length) {
+        showNotice('Sebagian item gagal dihapus: ' + errors.join(' | '));
+      } else {
+        showNotice('');
       }
     });
 
@@ -2610,6 +3306,7 @@
 
       if (uploadedCount > 0) {
         clearCacheStorage();
+        exitSelectMode();
         navStack = destStack.map(s => ({ id: s.id, name: s.name, tone: '' }));
         history.replaceState({ isArdiga: true, navStack: [...navStack] }, '');
         await loadFolder(destId);
@@ -2682,6 +3379,10 @@
       toggleFabMenu(false);
       closeFileSheet();
       closeFolderSheet();
+
+      if (folderId !== activeFolderId || isSearchView) {
+        exitSelectMode();
+      }
       isSearchView = false;
       activeFolderId = folderId;
       const reqSeq = ++activeRequestSeq;
@@ -2726,6 +3427,7 @@
           if (!cached || freshJson !== cachedJson || opts.forceRefresh) {
             renderView(data, false);
           }
+          if (isSelectMode) pruneSelectedItems(data);
           if (opts.forceRefresh) showToast('Data diperbarui');
         }
       } catch (err) {
@@ -2775,8 +3477,10 @@
           const tone = folderColors.get(f.id) || TONES[0];
           const icon = getIconForFolder(f.name, isRoot && !isSearch);
           const countLabel = `${f.fileCount ?? 0} File`;
+          const sKey = selectionKey('folder', f.id);
           html += `
-            <div class="card ${tone}" data-folder-id="${escapeAttr(f.id)}" data-folder-name="${escapeAttr(f.name)}" data-folder-tone="${tone}">
+            <div class="card ${tone}" data-folder-id="${escapeAttr(f.id)}" data-folder-name="${escapeAttr(f.name)}" data-folder-tone="${tone}" data-select-key="${escapeAttr(sKey)}">
+              <span class="select-check" aria-hidden="true">${ICONS.checkMark}</span>
               <button class="icon-btn card-more-btn" type="button" data-folder-more="${escapeAttr(f.id)}" aria-label="Opsi folder">
                 ${ICONS.moreDots}
               </button>
@@ -2808,8 +3512,9 @@
           html += '<div class="file-ledger">';
           data.files.forEach(fi => {
             const info = getFileTypeInfo(fi.mimeType, fi.name);
+            const sKey = selectionKey('file', fi.id);
             html += `
-              <div class="file-row">
+              <div class="file-row" data-select-key="${escapeAttr(sKey)}">
                 <button class="file-main" type="button" data-open-id="${escapeAttr(fi.id)}">
                   <span class="file-badge ${info.badgeClass}">${escapeHtml(info.ext)}</span>
                   <span class="file-info">
@@ -2817,6 +3522,7 @@
                     <span class="file-meta-line">${escapeHtml(buildFileMetaLine(fi))}</span>
                   </span>
                 </button>
+                <span class="select-check" aria-hidden="true">${ICONS.checkMark}</span>
                 <button class="icon-btn file-more-btn" type="button" data-file-id="${escapeAttr(fi.id)}" aria-label="Opsi file">
                   ${ICONS.moreDots}
                 </button>
@@ -2829,11 +3535,13 @@
           data.files.forEach(fi => {
             const info = getFileTypeInfo(fi.mimeType, fi.name);
             const cachedThumb = thumbCache.get(fi.id);
+            const sKey = selectionKey('file', fi.id);
             const thumbContent = cachedThumb
               ? `<img src="${cachedThumb}" alt="" loading="lazy" />`
               : `<span class="file-badge ${info.badgeClass}" style="width:48px;height:38px;font-size:11px;">${escapeHtml(info.ext)}</span><span class="preview-thumb-caption">${escapeHtml(info.label)}</span>`;
             html += `
-              <div class="file-preview-card">
+              <div class="file-preview-card" data-select-key="${escapeAttr(sKey)}">
+                <span class="select-check" aria-hidden="true">${ICONS.checkMark}</span>
                 <button class="preview-card-main" type="button" data-open-id="${escapeAttr(fi.id)}">
                   <div class="preview-thumb-slot" data-thumb-id="${escapeAttr(fi.id)}">${thumbContent}</div>
                 </button>
@@ -2862,8 +3570,22 @@
       el('content').innerHTML = html;
 
       el('content').querySelectorAll('[data-folder-id]').forEach(card => {
-        card.addEventListener('click', () => {
+        const findFolder = () => (currentData?.folders || []).find(item => item.id === card.dataset.folderId);
+        card.addEventListener('click', e => {
+          if (shouldIgnoreClick(card)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          if (isSelectMode) {
+            toggleSelectItem('folder', findFolder());
+            return;
+          }
           openFolder(card.dataset.folderId, card.dataset.folderName, card.dataset.folderTone);
+        });
+        attachLongPress(card, () => {
+          const f = findFolder();
+          return f ? { kind: 'folder', item: f, sourceEffectiveId: getSourceEffectiveId(f) } : null;
         });
       });
 
@@ -2871,6 +3593,7 @@
         btn.addEventListener('click', e => {
           e.preventDefault();
           e.stopPropagation();
+          if (isSelectMode) return;
           const folderObj = (currentData?.folders || []).find(item => item.id === btn.dataset.folderMore);
           if (folderObj) openFolderSheet(folderObj, false);
         });
@@ -2887,9 +3610,24 @@
       });
 
       el('content').querySelectorAll('[data-open-id]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const fileObj = (currentData?.files || []).find(item => item.id === btn.dataset.openId);
-          if (fileObj) openFilePreview(fileObj);
+        const findFile = () => (currentData?.files || []).find(item => item.id === btn.dataset.openId);
+        btn.addEventListener('click', e => {
+          if (shouldIgnoreClick(btn)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const fileObj = findFile();
+          if (!fileObj) return;
+          if (isSelectMode) {
+            toggleSelectItem('file', fileObj);
+            return;
+          }
+          openFilePreview(fileObj);
+        });
+        attachLongPress(btn, () => {
+          const fi = findFile();
+          return fi ? { kind: 'file', item: fi, sourceEffectiveId: getSourceEffectiveId(fi) } : null;
         });
       });
 
@@ -2897,10 +3635,16 @@
         btn.addEventListener('click', e => {
           e.preventDefault();
           e.stopPropagation();
+          if (isSelectMode) return;
           const fileObj = (currentData?.files || []).find(item => item.id === btn.dataset.fileId);
           if (fileObj) openFileSheet(fileObj);
         });
       });
+
+      if (isSelectMode) {
+        syncSelectionDom();
+        updateSelectionBar();
+      }
 
       if (fileViewMode === 'preview' && data.files && data.files.length) {
         loadVisibleThumbnails(data.files);
@@ -2909,6 +3653,7 @@
 
     function openFolder(id, name, tone) {
       showNotice('');
+      exitSelectMode();
       el('searchInput').value = '';
       navStack.push({ id, name, tone });
       history.pushState({ isArdiga: true, navStack: [...navStack] }, '');
@@ -2916,6 +3661,10 @@
     }
 
     el('backBtn').addEventListener('click', () => {
+      if (isSelectMode) {
+        exitSelectMode();
+        return;
+      }
       showNotice('');
       if (history.state?.isArdiga && navStack.length > 0) {
         history.back();
@@ -2946,11 +3695,13 @@
     });
 
     el('refreshHomeBtn').addEventListener('click', () => {
+      exitSelectMode();
       el('searchInput').value = '';
       thumbCache.clear();
       loadFolder('', { forceRefresh: true });
     });
     el('refreshFolderBtn').addEventListener('click', () => {
+      exitSelectMode();
       thumbCache.clear();
       loadFolder(activeFolderId, { forceRefresh: true });
     });
@@ -3346,6 +4097,7 @@
     // === PENCARIAN ===
     async function runSearch(q) {
       const reqSeq = ++activeRequestSeq;
+      exitSelectMode();
       setSyncing(true);
       try {
         const res = await apiPost({ action: 'search', q });
